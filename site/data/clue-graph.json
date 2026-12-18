@@ -1,0 +1,877 @@
+{
+ "nodes": [
+  {
+   "id": "ring",
+   "label": "Rosa’s mother’s ring",
+   "kind": "object",
+   "planted": "XI",
+   "paid": "XXXV",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "watch",
+   "label": "Edwin’s watch and chain",
+   "kind": "object",
+   "planted": "XIV",
+   "paid": "XLVIII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "pin",
+   "label": "Edwin’s shirt-pin",
+   "kind": "object",
+   "planted": "XVI",
+   "paid": "XLVIII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "scarf",
+   "label": "Jasper’s black silk scarf",
+   "kind": "object",
+   "planted": "XIV",
+   "paid": "XXXIX",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "keys",
+   "label": "Durdles’s monument keys",
+   "kind": "object",
+   "planted": "IV",
+   "paid": "XLVIII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "cryptkey",
+   "label": "The crypt-door key",
+   "kind": "object",
+   "planted": "XII",
+   "paid": "XXXVII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "lime",
+   "label": "The quick-lime mound",
+   "kind": "object",
+   "planted": "XII",
+   "paid": "XXXV",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "spike",
+   "label": "The rusty spike",
+   "kind": "object",
+   "planted": "I",
+   "paid": "LVII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "clockhands",
+   "label": "The torn clock-hands",
+   "kind": "object",
+   "planted": "XIV",
+   "paid": "XLVIII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "portrait",
+   "label": "Rosa’s portrait over the chimney-piece",
+   "kind": "object",
+   "planted": "II",
+   "paid": "XLVIII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "wine",
+   "label": "The mulled wine and goblet",
+   "kind": "object",
+   "planted": "VIII",
+   "paid": "",
+   "status": "unpaid"
+  },
+  {
+   "id": "jasperpipe",
+   "label": "Jasper’s own opium pipe",
+   "kind": "object",
+   "planted": "V",
+   "paid": "",
+   "status": "unpaid"
+  },
+  {
+   "id": "opiumpipe",
+   "label": "The opium-woman’s pipe",
+   "kind": "object",
+   "planted": "I",
+   "paid": "XLV",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "threeandsix",
+   "label": "The three-and-sixpence",
+   "kind": "object",
+   "planted": "XIV",
+   "paid": "L",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "hat",
+   "label": "Datchery’s hat",
+   "kind": "object",
+   "planted": "XVIII",
+   "paid": "XLIII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "mayorsafe",
+   "label": "The Mayor’s iron safe",
+   "kind": "object",
+   "planted": "IV",
+   "paid": "XXXI",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "diary",
+   "label": "Jasper’s Diary",
+   "kind": "document",
+   "planted": "X",
+   "paid": "XLVIII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "pjt",
+   "label": "The P. J. T. inscription, 1747",
+   "kind": "document",
+   "planted": "XI",
+   "paid": "XI",
+   "status": "paid-by-Dickens"
+  },
+  {
+   "id": "will",
+   "label": "Rosa’s father’s will",
+   "kind": "document",
+   "planted": "IX",
+   "paid": "XI",
+   "status": "paid-by-Dickens"
+  },
+  {
+   "id": "thorn",
+   "label": "Bazzard’s play, The Thorn of Anxiety",
+   "kind": "document",
+   "planted": "XX",
+   "paid": "LII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "chalkscore",
+   "label": "The chalk score on the cupboard",
+   "kind": "document",
+   "planted": "XVIII",
+   "paid": "XLIII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "tomb",
+   "label": "Mrs. Sapsea’s monument",
+   "kind": "place",
+   "planted": "IV",
+   "paid": "XXXIV",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "gatehouse",
+   "label": "The gatehouse",
+   "kind": "place",
+   "planted": "II",
+   "paid": "XLIV",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "tower",
+   "label": "The Cathedral tower",
+   "kind": "place",
+   "planted": "I",
+   "paid": "XLV",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "weir",
+   "label": "The weir on the river",
+   "kind": "place",
+   "planted": "XVI",
+   "paid": "XLVIII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "sundial",
+   "label": "The sun-dial in the Nuns’ House garden",
+   "kind": "place",
+   "planted": "XIX",
+   "paid": "LIV",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "jasper",
+   "label": "John Jasper",
+   "kind": "person",
+   "planted": "I",
+   "paid": "XLVII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "puffer",
+   "label": "The opium-woman",
+   "kind": "person",
+   "planted": "I",
+   "paid": "L",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "edwin",
+   "label": "Edwin Drood",
+   "kind": "person",
+   "planted": "II",
+   "paid": "LVI",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "crisparkle",
+   "label": "Septimus Crisparkle",
+   "kind": "person",
+   "planted": "II",
+   "paid": "XLVI",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "grewgious",
+   "label": "Hiram Grewgious",
+   "kind": "person",
+   "planted": "IX",
+   "paid": "LVI",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "rosa",
+   "label": "Rosa Bud",
+   "kind": "person",
+   "planted": "III",
+   "paid": "LIV",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "neville",
+   "label": "Neville Landless",
+   "kind": "person",
+   "planted": "VI",
+   "paid": "XLIX",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "durdles",
+   "label": "Durdles",
+   "kind": "person",
+   "planted": "IV",
+   "paid": "LIII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "sapsea",
+   "label": "Thomas Sapsea, Mayor",
+   "kind": "person",
+   "planted": "IV",
+   "paid": "LIII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "datchery",
+   "label": "Dick Datchery",
+   "kind": "person",
+   "planted": "XVIII",
+   "paid": "XLIII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "bazzard",
+   "label": "Bazzard",
+   "kind": "person",
+   "planted": "XI",
+   "paid": "LII",
+   "status": "paid-by-completion"
+  },
+  {
+   "id": "deputy",
+   "label": "Deputy",
+   "kind": "person",
+   "planted": "V",
+   "paid": "LIII",
+   "status": "paid-by-completion"
+  }
+ ],
+ "edges": [
+  {
+   "from": "grewgious",
+   "to": "ring",
+   "kind": "handed",
+   "chapter": "XI",
+   "note": "he gives it to Edwin, charging him by the dead"
+  },
+  {
+   "from": "edwin",
+   "to": "ring",
+   "kind": "hidden",
+   "chapter": "XIII",
+   "note": "in his breast, unspoken, though he means to return it"
+  },
+  {
+   "from": "ring",
+   "to": "tomb",
+   "kind": "hidden",
+   "chapter": "XIV",
+   "note": "it goes into the dark with the murdered boy"
+  },
+  {
+   "from": "will",
+   "to": "ring",
+   "kind": "sworn",
+   "chapter": "XI",
+   "note": "the trust discharged by giving the ring"
+  },
+  {
+   "from": "ring",
+   "to": "grewgious",
+   "kind": "found",
+   "chapter": "XXXV",
+   "note": "sifted out of the lime in his own sieve"
+  },
+  {
+   "from": "ring",
+   "to": "jasper",
+   "kind": "seen",
+   "chapter": "XLVII",
+   "note": "shown to the dying man, who never knew of it"
+  },
+  {
+   "from": "ring",
+   "to": "rosa",
+   "kind": "handed",
+   "chapter": "LII",
+   "note": "she takes it from the case and gives it back"
+  },
+  {
+   "from": "weir",
+   "to": "watch",
+   "kind": "found",
+   "chapter": "XVI",
+   "note": "gold watch and shirt-pin in the ooze"
+  },
+  {
+   "from": "jasper",
+   "to": "watch",
+   "kind": "hidden",
+   "chapter": "XLVII",
+   "note": "he owns he threw it in at the weir"
+  },
+  {
+   "from": "watch",
+   "to": "grewgious",
+   "kind": "handed",
+   "chapter": "XLVIII",
+   "note": "restored with the pin, the family property come home"
+  },
+  {
+   "from": "weir",
+   "to": "pin",
+   "kind": "found",
+   "chapter": "XVI",
+   "note": "picked out of the mud at the weir"
+  },
+  {
+   "from": "pin",
+   "to": "grewgious",
+   "kind": "handed",
+   "chapter": "XLVIII",
+   "note": "delivered back with the watch"
+  },
+  {
+   "from": "jasper",
+   "to": "scarf",
+   "kind": "worn",
+   "chapter": "XIV",
+   "note": "close-woven black silk, round a tender throat"
+  },
+  {
+   "from": "scarf",
+   "to": "tomb",
+   "kind": "found",
+   "chapter": "XXXIV",
+   "note": "a shred of black silk caught on the door-nail"
+  },
+  {
+   "from": "scarf",
+   "to": "jasper",
+   "kind": "broken",
+   "chapter": "XXXIX",
+   "note": "torn from his neck by the opium-woman"
+  },
+  {
+   "from": "sapsea",
+   "to": "mayorsafe",
+   "kind": "hidden",
+   "chapter": "IV",
+   "note": "the monument key kept in the iron safe"
+  },
+  {
+   "from": "sapsea",
+   "to": "keys",
+   "kind": "handed",
+   "chapter": "IV",
+   "note": "the key taken from the safe for Durdles"
+  },
+  {
+   "from": "keys",
+   "to": "durdles",
+   "kind": "handed",
+   "chapter": "IV",
+   "note": "tied into the dinner-bundle and carried"
+  },
+  {
+   "from": "jasper",
+   "to": "keys",
+   "kind": "seen",
+   "chapter": "XII",
+   "note": "alone with them while Durdles sleeps"
+  },
+  {
+   "from": "mayorsafe",
+   "to": "keys",
+   "kind": "found",
+   "chapter": "XXXI",
+   "note": "the key within is a made one"
+  },
+  {
+   "from": "keys",
+   "to": "grewgious",
+   "kind": "handed",
+   "chapter": "XLVIII",
+   "note": "the true key, recovered from the burnt escritoire"
+  },
+  {
+   "from": "durdles",
+   "to": "cryptkey",
+   "kind": "worn",
+   "chapter": "XII",
+   "note": "on his ring, with the keys of his work"
+  },
+  {
+   "from": "jasper",
+   "to": "cryptkey",
+   "kind": "found",
+   "chapter": "XXXVI",
+   "note": "in the lock; Durdles never lent it, he took it"
+  },
+  {
+   "from": "jasper",
+   "to": "cryptkey",
+   "kind": "hidden",
+   "chapter": "XXXVII",
+   "note": "he lets himself down into the crypt with it"
+  },
+  {
+   "from": "jasper",
+   "to": "lime",
+   "kind": "handed",
+   "chapter": "XIV",
+   "note": "taken from the mound by the yard-gate"
+  },
+  {
+   "from": "lime",
+   "to": "durdles",
+   "kind": "seen",
+   "chapter": "XXV",
+   "note": "the mound has been robbed, and he knows it"
+  },
+  {
+   "from": "lime",
+   "to": "grewgious",
+   "kind": "found",
+   "chapter": "XXXV",
+   "note": "sifted, and the ring left in it"
+  },
+  {
+   "from": "tower",
+   "to": "spike",
+   "kind": "seen",
+   "chapter": "I",
+   "note": "the rusty spike on the dream-tower"
+  },
+  {
+   "from": "spike",
+   "to": "deputy",
+   "kind": "seen",
+   "chapter": "LVII",
+   "note": "the boy vows a head upon it"
+  },
+  {
+   "from": "tower",
+   "to": "clockhands",
+   "kind": "broken",
+   "chapter": "XIV",
+   "note": "the storm tears the hands from the clock"
+  },
+  {
+   "from": "clockhands",
+   "to": "tower",
+   "kind": "found",
+   "chapter": "XLVIII",
+   "note": "mended, and the hands put on again"
+  },
+  {
+   "from": "jasper",
+   "to": "tower",
+   "kind": "seen",
+   "chapter": "XII",
+   "note": "up the winding stair with Durdles"
+  },
+  {
+   "from": "jasper",
+   "to": "tower",
+   "kind": "hidden",
+   "chapter": "XXXVI",
+   "note": "he flies up into it, and is penned"
+  },
+  {
+   "from": "tower",
+   "to": "jasper",
+   "kind": "broken",
+   "chapter": "XLV",
+   "note": "he goes over the parapet"
+  },
+  {
+   "from": "jasper",
+   "to": "portrait",
+   "kind": "seen",
+   "chapter": "II",
+   "note": "the daub he watches in torment"
+  },
+  {
+   "from": "portrait",
+   "to": "gatehouse",
+   "kind": "broken",
+   "chapter": "XLVIII",
+   "note": "the frame found, the canvas burnt out"
+  },
+  {
+   "from": "jasper",
+   "to": "diary",
+   "kind": "worn",
+   "chapter": "X",
+   "note": "he writes his vow of pursuit in it"
+  },
+  {
+   "from": "diary",
+   "to": "crisparkle",
+   "kind": "read",
+   "chapter": "X",
+   "note": "shown him, then shut up again"
+  },
+  {
+   "from": "diary",
+   "to": "grewgious",
+   "kind": "found",
+   "chapter": "XLVIII",
+   "note": "half-burnt; one line legible, ‘--so easy--’"
+  },
+  {
+   "from": "jasper",
+   "to": "wine",
+   "kind": "hidden",
+   "chapter": "VIII",
+   "note": "the opium stirred into the mulled wine"
+  },
+  {
+   "from": "wine",
+   "to": "edwin",
+   "kind": "handed",
+   "chapter": "VIII",
+   "note": "he drinks, and grows thick and indistinct"
+  },
+  {
+   "from": "jasper",
+   "to": "jasperpipe",
+   "kind": "hidden",
+   "chapter": "V",
+   "note": "filled from a locked press with something not tobacco"
+  },
+  {
+   "from": "puffer",
+   "to": "opiumpipe",
+   "kind": "handed",
+   "chapter": "XXIII",
+   "note": "she fills it for him in the den"
+  },
+  {
+   "from": "opiumpipe",
+   "to": "jasper",
+   "kind": "worn",
+   "chapter": "XXIII",
+   "note": "he smokes, and the visions pass"
+  },
+  {
+   "from": "puffer",
+   "to": "opiumpipe",
+   "kind": "handed",
+   "chapter": "XLV",
+   "note": "she lights it on the tower and gives it him"
+  },
+  {
+   "from": "opiumpipe",
+   "to": "jasper",
+   "kind": "worn",
+   "chapter": "XLV",
+   "note": "he smokes, and the confession comes"
+  },
+  {
+   "from": "edwin",
+   "to": "threeandsix",
+   "kind": "handed",
+   "chapter": "XIV",
+   "note": "his alms to the woman in the street"
+  },
+  {
+   "from": "threeandsix",
+   "to": "puffer",
+   "kind": "handed",
+   "chapter": "L",
+   "note": "Bazzard pays her exact fare; she keeps it"
+  },
+  {
+   "from": "datchery",
+   "to": "hat",
+   "kind": "worn",
+   "chapter": "XLIII",
+   "note": "the wig off, the hat on"
+  },
+  {
+   "from": "datchery",
+   "to": "chalkscore",
+   "kind": "seen",
+   "chapter": "XLIII",
+   "note": "crossed and blotted out in a lattice of white"
+  },
+  {
+   "from": "grewgious",
+   "to": "pjt",
+   "kind": "seen",
+   "chapter": "XI",
+   "note": "the old inscription over his own portal"
+  },
+  {
+   "from": "pjt",
+   "to": "grewgious",
+   "kind": "seen",
+   "chapter": "LII",
+   "note": "still staring at him from the opposite wall"
+  },
+  {
+   "from": "grewgious",
+   "to": "will",
+   "kind": "read",
+   "chapter": "IX",
+   "note": "Rosa’s father’s will, and the little trust"
+  },
+  {
+   "from": "bazzard",
+   "to": "thorn",
+   "kind": "hidden",
+   "chapter": "XX",
+   "note": "his tragedy, kept in his desk"
+  },
+  {
+   "from": "thorn",
+   "to": "bazzard",
+   "kind": "read",
+   "chapter": "LII",
+   "note": "returned by the manager, and read over"
+  },
+  {
+   "from": "jasper",
+   "to": "sundial",
+   "kind": "seen",
+   "chapter": "XIX",
+   "note": "he declares himself where the shadow falls"
+  },
+  {
+   "from": "sundial",
+   "to": "rosa",
+   "kind": "seen",
+   "chapter": "LIV",
+   "note": "she stands there again, free of him"
+  },
+  {
+   "from": "sapsea",
+   "to": "tomb",
+   "kind": "hidden",
+   "chapter": "IV",
+   "note": "it holds his wife, and his own epitaph"
+  },
+  {
+   "from": "jasper",
+   "to": "tomb",
+   "kind": "hidden",
+   "chapter": "XIV",
+   "note": "the dead boy and the lime shut in"
+  },
+  {
+   "from": "durdles",
+   "to": "tomb",
+   "kind": "seen",
+   "chapter": "XXIV",
+   "note": "he says the vault looks at him"
+  },
+  {
+   "from": "datchery",
+   "to": "tomb",
+   "kind": "seen",
+   "chapter": "XXV",
+   "note": "he taps, and hears something at work within"
+  },
+  {
+   "from": "grewgious",
+   "to": "tomb",
+   "kind": "found",
+   "chapter": "XXXIV",
+   "note": "opened; the remains and the lime"
+  },
+  {
+   "from": "jasper",
+   "to": "gatehouse",
+   "kind": "hidden",
+   "chapter": "II",
+   "note": "his home, with Edwin’s room above"
+  },
+  {
+   "from": "puffer",
+   "to": "gatehouse",
+   "kind": "seen",
+   "chapter": "XXVI",
+   "note": "she watches it from the archway"
+  },
+  {
+   "from": "gatehouse",
+   "to": "jasper",
+   "kind": "broken",
+   "chapter": "XLIV",
+   "note": "burnt; the red light in the tower"
+  },
+  {
+   "from": "jasper",
+   "to": "edwin",
+   "kind": "hidden",
+   "chapter": "XIV",
+   "note": "the uncle and the boy, alone on Christmas Eve"
+  },
+  {
+   "from": "jasper",
+   "to": "rosa",
+   "kind": "seen",
+   "chapter": "XIX",
+   "note": "he declares himself by the sun-dial"
+  },
+  {
+   "from": "puffer",
+   "to": "jasper",
+   "kind": "seen",
+   "chapter": "XXVI",
+   "note": "she waits in the churchyard for him"
+  },
+  {
+   "from": "grewgious",
+   "to": "jasper",
+   "kind": "seen",
+   "chapter": "XXVIII",
+   "note": "a dry interview, every word a suspicion"
+  },
+  {
+   "from": "jasper",
+   "to": "puffer",
+   "kind": "seen",
+   "chapter": "XXXIX",
+   "note": "she corners him in the gatehouse passage"
+  },
+  {
+   "from": "crisparkle",
+   "to": "jasper",
+   "kind": "seen",
+   "chapter": "XLVI",
+   "note": "he comes up the tower to the broken man"
+  },
+  {
+   "from": "jasper",
+   "to": "neville",
+   "kind": "seen",
+   "chapter": "XXX",
+   "note": "he calls, and provokes him into a street scene"
+  },
+  {
+   "from": "grewgious",
+   "to": "rosa",
+   "kind": "sworn",
+   "chapter": "IX",
+   "note": "her guardian, bound by her father’s trust"
+  },
+  {
+   "from": "crisparkle",
+   "to": "neville",
+   "kind": "seen",
+   "chapter": "XV",
+   "note": "he stands by the young man suspected"
+  },
+  {
+   "from": "neville",
+   "to": "rosa",
+   "kind": "seen",
+   "chapter": "VIII",
+   "note": "he admires her, and quarrels on her behalf"
+  },
+  {
+   "from": "jasper",
+   "to": "durdles",
+   "kind": "seen",
+   "chapter": "XII",
+   "note": "the moonlight expedition through crypt and tower"
+  },
+  {
+   "from": "durdles",
+   "to": "deputy",
+   "kind": "handed",
+   "chapter": "XXXIII",
+   "note": "money left on the sick boy’s bed"
+  },
+  {
+   "from": "sapsea",
+   "to": "datchery",
+   "kind": "seen",
+   "chapter": "XVIII",
+   "note": "the Mayor patronises the new settler"
+  },
+  {
+   "from": "datchery",
+   "to": "puffer",
+   "kind": "handed",
+   "chapter": "XXVII",
+   "note": "tea and tobacco for her cough"
+  },
+  {
+   "from": "datchery",
+   "to": "bazzard",
+   "kind": "found",
+   "chapter": "XLIII",
+   "note": "the wig off; the buffer is the clerk"
+  },
+  {
+   "from": "bazzard",
+   "to": "grewgious",
+   "kind": "sworn",
+   "chapter": "XI",
+   "note": "his clerk, and witness to the ring"
+  }
+ ]
+}

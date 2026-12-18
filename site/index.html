@@ -163,6 +163,38 @@
   }
   .btn-read:hover { background: var(--accent); color: var(--paper); }
   .reader-cta span { font-size: .9rem; font-style: italic; color: var(--faded); }
+
+  .clue-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 1.2rem; align-items: start; margin: 1.2rem 0 1rem; }
+  @media (max-width: 62rem) { .clue-wrap { grid-template-columns: 1fr; } }
+  .clue-graph { width: 100%; background: var(--soft); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .clue-graph svg { width: 100%; height: auto; display: block; }
+  .clue-panel { font-size: .82rem; line-height: 1.45; color: var(--faded); border-left: 2px solid var(--rule);
+    padding-left: .9rem; max-height: 34rem; overflow: auto; }
+  .clue-panel h4 { margin: 0 0 .2rem; color: var(--ink); font-weight: 400; font-size: 1rem; }
+  .clue-panel ul { margin: .5rem 0 0; padding-left: 1rem; }
+  .clue-panel li { margin: .25rem 0; }
+  .clue-ch { font-family: var(--mono); color: var(--accent); font-size: .72rem; margin-right: .2rem; }
+  .clue-meta { margin: 0; }
+  .clue-legend { font-size: .8rem; color: var(--faded); margin: .2rem 0 1.6rem; }
+  .lg { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin: 0 .25rem 0 .7rem; vertical-align: -1px; }
+  .lg--dickens { background: var(--ink); } .lg--completion { background: var(--accent); }
+  .lg--unpaid { border: 1px dashed var(--faded); } .lg--person { border: 1.5px solid var(--ink); background: transparent; }
+  .gnode circle { fill: var(--accent); stroke: var(--accent); stroke-width: 1; cursor: pointer; }
+  .gnode[data-status="paid-by-Dickens"] circle { fill: var(--ink); stroke: var(--ink); }
+  .gnode[data-status="unpaid"] circle { fill: var(--paper); stroke: var(--faded); stroke-dasharray: 3 2; }
+  .gnode--person circle { fill-opacity: .18; stroke-width: 1.7; }
+  .gnode text { font: 8.5px var(--mono); fill: var(--ink); pointer-events: none; }
+  .gedge { stroke: var(--rule); stroke-width: .7; opacity: .85; }
+  .gedge--hidden { stroke-dasharray: 2 2; }
+  .gedge--broken { stroke: var(--accent); }
+  .arrowhead { fill: var(--rule); }
+  .gnode.dim, .gedge.dim { opacity: .1; }
+  .gnode.hot circle { stroke: var(--accent); stroke-width: 2.6; }
+  .gedge.hot { stroke: var(--accent); opacity: 1; stroke-width: 1.4; }
+  .clue-table { margin: 1.4rem 0; }
+  .clue-table summary { cursor: pointer; font-family: var(--mono); font-size: .7rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--faded); }
+  .clue-table table { font-size: .82rem; }
 </style>
 </head>
 <body>
@@ -317,6 +349,166 @@
 
 </div>
 
+<h2 class="accent-h" id="ledger">The clue ledger</h2>
+
+<p>Every object, name, place and promise the book plants, and the chapter where each is paid - drawn as the graph it is. A clue that merely comes back is a miser counting the same coin twice; a clue that is paid returns with a <em>new function</em>. The colours say who paid. Hover or click a node: the panel gives its chapters and every change of hand.</p>
+
+<div class="clue-wrap">
+  <div class="clue-graph" id="clue-graph"></div>
+  <aside class="clue-panel" id="clue-panel">
+    <p class="clue-meta">Pick a node: the chapter that plants it, the chapter that pays it, and every change of hand.</p>
+  </aside>
+</div>
+
+<p class="clue-legend"><span class="lg lg--dickens"></span> paid by Dickens's own chapters <span class="lg lg--completion"></span> paid by the completion <span class="lg lg--unpaid"></span> left open <span class="lg lg--person"></span> a person (ringed)</p>
+
+<details class="clue-table">
+  <summary>The graph as tables - 38 entries, 81 changes of hand</summary>
+  <table><tr><th>Entry</th><th>Kind</th><th>Planted</th><th>Paid</th><th>Status</th></tr>
+<tr><td>Rosa’s mother’s ring</td><td>object</td><td>XI</td><td>XXXV</td><td>paid by the completion</td></tr>
+<tr><td>Edwin’s watch and chain</td><td>object</td><td>XIV</td><td>XLVIII</td><td>paid by the completion</td></tr>
+<tr><td>Edwin’s shirt-pin</td><td>object</td><td>XVI</td><td>XLVIII</td><td>paid by the completion</td></tr>
+<tr><td>Jasper’s black silk scarf</td><td>object</td><td>XIV</td><td>XXXIX</td><td>paid by the completion</td></tr>
+<tr><td>Durdles’s monument keys</td><td>object</td><td>IV</td><td>XLVIII</td><td>paid by the completion</td></tr>
+<tr><td>The crypt-door key</td><td>object</td><td>XII</td><td>XXXVII</td><td>paid by the completion</td></tr>
+<tr><td>The quick-lime mound</td><td>object</td><td>XII</td><td>XXXV</td><td>paid by the completion</td></tr>
+<tr><td>The rusty spike</td><td>object</td><td>I</td><td>LVII</td><td>paid by the completion</td></tr>
+<tr><td>The torn clock-hands</td><td>object</td><td>XIV</td><td>XLVIII</td><td>paid by the completion</td></tr>
+<tr><td>Rosa’s portrait over the chimney-piece</td><td>object</td><td>II</td><td>XLVIII</td><td>paid by the completion</td></tr>
+<tr><td>The mulled wine and goblet</td><td>object</td><td>VIII</td><td>-</td><td>left open</td></tr>
+<tr><td>Jasper’s own opium pipe</td><td>object</td><td>V</td><td>-</td><td>left open</td></tr>
+<tr><td>The opium-woman’s pipe</td><td>object</td><td>I</td><td>XLV</td><td>paid by the completion</td></tr>
+<tr><td>The three-and-sixpence</td><td>object</td><td>XIV</td><td>L</td><td>paid by the completion</td></tr>
+<tr><td>Datchery’s hat</td><td>object</td><td>XVIII</td><td>XLIII</td><td>paid by the completion</td></tr>
+<tr><td>The Mayor’s iron safe</td><td>object</td><td>IV</td><td>XXXI</td><td>paid by the completion</td></tr>
+<tr><td>Jasper’s Diary</td><td>document</td><td>X</td><td>XLVIII</td><td>paid by the completion</td></tr>
+<tr><td>The P. J. T. inscription, 1747</td><td>document</td><td>XI</td><td>XI</td><td>paid by Dickens</td></tr>
+<tr><td>Rosa’s father’s will</td><td>document</td><td>IX</td><td>XI</td><td>paid by Dickens</td></tr>
+<tr><td>Bazzard’s play, The Thorn of Anxiety</td><td>document</td><td>XX</td><td>LII</td><td>paid by the completion</td></tr>
+<tr><td>The chalk score on the cupboard</td><td>document</td><td>XVIII</td><td>XLIII</td><td>paid by the completion</td></tr>
+<tr><td>Mrs. Sapsea’s monument</td><td>place</td><td>IV</td><td>XXXIV</td><td>paid by the completion</td></tr>
+<tr><td>The gatehouse</td><td>place</td><td>II</td><td>XLIV</td><td>paid by the completion</td></tr>
+<tr><td>The Cathedral tower</td><td>place</td><td>I</td><td>XLV</td><td>paid by the completion</td></tr>
+<tr><td>The weir on the river</td><td>place</td><td>XVI</td><td>XLVIII</td><td>paid by the completion</td></tr>
+<tr><td>The sun-dial in the Nuns’ House garden</td><td>place</td><td>XIX</td><td>LIV</td><td>paid by the completion</td></tr>
+<tr><td>John Jasper</td><td>person</td><td>I</td><td>XLVII</td><td>paid by the completion</td></tr>
+<tr><td>The opium-woman</td><td>person</td><td>I</td><td>L</td><td>paid by the completion</td></tr>
+<tr><td>Edwin Drood</td><td>person</td><td>II</td><td>LVI</td><td>paid by the completion</td></tr>
+<tr><td>Septimus Crisparkle</td><td>person</td><td>II</td><td>XLVI</td><td>paid by the completion</td></tr>
+<tr><td>Hiram Grewgious</td><td>person</td><td>IX</td><td>LVI</td><td>paid by the completion</td></tr>
+<tr><td>Rosa Bud</td><td>person</td><td>III</td><td>LIV</td><td>paid by the completion</td></tr>
+<tr><td>Neville Landless</td><td>person</td><td>VI</td><td>XLIX</td><td>paid by the completion</td></tr>
+<tr><td>Durdles</td><td>person</td><td>IV</td><td>LIII</td><td>paid by the completion</td></tr>
+<tr><td>Thomas Sapsea, Mayor</td><td>person</td><td>IV</td><td>LIII</td><td>paid by the completion</td></tr>
+<tr><td>Dick Datchery</td><td>person</td><td>XVIII</td><td>XLIII</td><td>paid by the completion</td></tr>
+<tr><td>Bazzard</td><td>person</td><td>XI</td><td>LII</td><td>paid by the completion</td></tr>
+<tr><td>Deputy</td><td>person</td><td>V</td><td>LIII</td><td>paid by the completion</td></tr></table>
+  <table><tr><th>From &rarr; to</th><th>Change</th><th>Chapter</th><th>Note</th></tr>
+<tr><td>grewgious &rarr; ring</td><td>handed</td><td>XI</td><td>he gives it to Edwin, charging him by the dead</td></tr>
+<tr><td>edwin &rarr; ring</td><td>hidden</td><td>XIII</td><td>in his breast, unspoken, though he means to return it</td></tr>
+<tr><td>ring &rarr; tomb</td><td>hidden</td><td>XIV</td><td>it goes into the dark with the murdered boy</td></tr>
+<tr><td>will &rarr; ring</td><td>sworn</td><td>XI</td><td>the trust discharged by giving the ring</td></tr>
+<tr><td>ring &rarr; grewgious</td><td>found</td><td>XXXV</td><td>sifted out of the lime in his own sieve</td></tr>
+<tr><td>ring &rarr; jasper</td><td>seen</td><td>XLVII</td><td>shown to the dying man, who never knew of it</td></tr>
+<tr><td>ring &rarr; rosa</td><td>handed</td><td>LII</td><td>she takes it from the case and gives it back</td></tr>
+<tr><td>weir &rarr; watch</td><td>found</td><td>XVI</td><td>gold watch and shirt-pin in the ooze</td></tr>
+<tr><td>jasper &rarr; watch</td><td>hidden</td><td>XLVII</td><td>he owns he threw it in at the weir</td></tr>
+<tr><td>watch &rarr; grewgious</td><td>handed</td><td>XLVIII</td><td>restored with the pin, the family property come home</td></tr>
+<tr><td>weir &rarr; pin</td><td>found</td><td>XVI</td><td>picked out of the mud at the weir</td></tr>
+<tr><td>pin &rarr; grewgious</td><td>handed</td><td>XLVIII</td><td>delivered back with the watch</td></tr>
+<tr><td>jasper &rarr; scarf</td><td>worn</td><td>XIV</td><td>close-woven black silk, round a tender throat</td></tr>
+<tr><td>scarf &rarr; tomb</td><td>found</td><td>XXXIV</td><td>a shred of black silk caught on the door-nail</td></tr>
+<tr><td>scarf &rarr; jasper</td><td>broken</td><td>XXXIX</td><td>torn from his neck by the opium-woman</td></tr>
+<tr><td>sapsea &rarr; mayorsafe</td><td>hidden</td><td>IV</td><td>the monument key kept in the iron safe</td></tr>
+<tr><td>sapsea &rarr; keys</td><td>handed</td><td>IV</td><td>the key taken from the safe for Durdles</td></tr>
+<tr><td>keys &rarr; durdles</td><td>handed</td><td>IV</td><td>tied into the dinner-bundle and carried</td></tr>
+<tr><td>jasper &rarr; keys</td><td>seen</td><td>XII</td><td>alone with them while Durdles sleeps</td></tr>
+<tr><td>mayorsafe &rarr; keys</td><td>found</td><td>XXXI</td><td>the key within is a made one</td></tr>
+<tr><td>keys &rarr; grewgious</td><td>handed</td><td>XLVIII</td><td>the true key, recovered from the burnt escritoire</td></tr>
+<tr><td>durdles &rarr; cryptkey</td><td>worn</td><td>XII</td><td>on his ring, with the keys of his work</td></tr>
+<tr><td>jasper &rarr; cryptkey</td><td>found</td><td>XXXVI</td><td>in the lock; Durdles never lent it, he took it</td></tr>
+<tr><td>jasper &rarr; cryptkey</td><td>hidden</td><td>XXXVII</td><td>he lets himself down into the crypt with it</td></tr>
+<tr><td>jasper &rarr; lime</td><td>handed</td><td>XIV</td><td>taken from the mound by the yard-gate</td></tr>
+<tr><td>lime &rarr; durdles</td><td>seen</td><td>XXV</td><td>the mound has been robbed, and he knows it</td></tr>
+<tr><td>lime &rarr; grewgious</td><td>found</td><td>XXXV</td><td>sifted, and the ring left in it</td></tr>
+<tr><td>tower &rarr; spike</td><td>seen</td><td>I</td><td>the rusty spike on the dream-tower</td></tr>
+<tr><td>spike &rarr; deputy</td><td>seen</td><td>LVII</td><td>the boy vows a head upon it</td></tr>
+<tr><td>tower &rarr; clockhands</td><td>broken</td><td>XIV</td><td>the storm tears the hands from the clock</td></tr>
+<tr><td>clockhands &rarr; tower</td><td>found</td><td>XLVIII</td><td>mended, and the hands put on again</td></tr>
+<tr><td>jasper &rarr; tower</td><td>seen</td><td>XII</td><td>up the winding stair with Durdles</td></tr>
+<tr><td>jasper &rarr; tower</td><td>hidden</td><td>XXXVI</td><td>he flies up into it, and is penned</td></tr>
+<tr><td>tower &rarr; jasper</td><td>broken</td><td>XLV</td><td>he goes over the parapet</td></tr>
+<tr><td>jasper &rarr; portrait</td><td>seen</td><td>II</td><td>the daub he watches in torment</td></tr>
+<tr><td>portrait &rarr; gatehouse</td><td>broken</td><td>XLVIII</td><td>the frame found, the canvas burnt out</td></tr>
+<tr><td>jasper &rarr; diary</td><td>worn</td><td>X</td><td>he writes his vow of pursuit in it</td></tr>
+<tr><td>diary &rarr; crisparkle</td><td>read</td><td>X</td><td>shown him, then shut up again</td></tr>
+<tr><td>diary &rarr; grewgious</td><td>found</td><td>XLVIII</td><td>half-burnt; one line legible, ‘--so easy--’</td></tr>
+<tr><td>jasper &rarr; wine</td><td>hidden</td><td>VIII</td><td>the opium stirred into the mulled wine</td></tr>
+<tr><td>wine &rarr; edwin</td><td>handed</td><td>VIII</td><td>he drinks, and grows thick and indistinct</td></tr>
+<tr><td>jasper &rarr; jasperpipe</td><td>hidden</td><td>V</td><td>filled from a locked press with something not tobacco</td></tr>
+<tr><td>puffer &rarr; opiumpipe</td><td>handed</td><td>XXIII</td><td>she fills it for him in the den</td></tr>
+<tr><td>opiumpipe &rarr; jasper</td><td>worn</td><td>XXIII</td><td>he smokes, and the visions pass</td></tr>
+<tr><td>puffer &rarr; opiumpipe</td><td>handed</td><td>XLV</td><td>she lights it on the tower and gives it him</td></tr>
+<tr><td>opiumpipe &rarr; jasper</td><td>worn</td><td>XLV</td><td>he smokes, and the confession comes</td></tr>
+<tr><td>edwin &rarr; threeandsix</td><td>handed</td><td>XIV</td><td>his alms to the woman in the street</td></tr>
+<tr><td>threeandsix &rarr; puffer</td><td>handed</td><td>L</td><td>Bazzard pays her exact fare; she keeps it</td></tr>
+<tr><td>datchery &rarr; hat</td><td>worn</td><td>XLIII</td><td>the wig off, the hat on</td></tr>
+<tr><td>datchery &rarr; chalkscore</td><td>seen</td><td>XLIII</td><td>crossed and blotted out in a lattice of white</td></tr>
+<tr><td>grewgious &rarr; pjt</td><td>seen</td><td>XI</td><td>the old inscription over his own portal</td></tr>
+<tr><td>pjt &rarr; grewgious</td><td>seen</td><td>LII</td><td>still staring at him from the opposite wall</td></tr>
+<tr><td>grewgious &rarr; will</td><td>read</td><td>IX</td><td>Rosa’s father’s will, and the little trust</td></tr>
+<tr><td>bazzard &rarr; thorn</td><td>hidden</td><td>XX</td><td>his tragedy, kept in his desk</td></tr>
+<tr><td>thorn &rarr; bazzard</td><td>read</td><td>LII</td><td>returned by the manager, and read over</td></tr>
+<tr><td>jasper &rarr; sundial</td><td>seen</td><td>XIX</td><td>he declares himself where the shadow falls</td></tr>
+<tr><td>sundial &rarr; rosa</td><td>seen</td><td>LIV</td><td>she stands there again, free of him</td></tr>
+<tr><td>sapsea &rarr; tomb</td><td>hidden</td><td>IV</td><td>it holds his wife, and his own epitaph</td></tr>
+<tr><td>jasper &rarr; tomb</td><td>hidden</td><td>XIV</td><td>the dead boy and the lime shut in</td></tr>
+<tr><td>durdles &rarr; tomb</td><td>seen</td><td>XXIV</td><td>he says the vault looks at him</td></tr>
+<tr><td>datchery &rarr; tomb</td><td>seen</td><td>XXV</td><td>he taps, and hears something at work within</td></tr>
+<tr><td>grewgious &rarr; tomb</td><td>found</td><td>XXXIV</td><td>opened; the remains and the lime</td></tr>
+<tr><td>jasper &rarr; gatehouse</td><td>hidden</td><td>II</td><td>his home, with Edwin’s room above</td></tr>
+<tr><td>puffer &rarr; gatehouse</td><td>seen</td><td>XXVI</td><td>she watches it from the archway</td></tr>
+<tr><td>gatehouse &rarr; jasper</td><td>broken</td><td>XLIV</td><td>burnt; the red light in the tower</td></tr>
+<tr><td>jasper &rarr; edwin</td><td>hidden</td><td>XIV</td><td>the uncle and the boy, alone on Christmas Eve</td></tr>
+<tr><td>jasper &rarr; rosa</td><td>seen</td><td>XIX</td><td>he declares himself by the sun-dial</td></tr>
+<tr><td>puffer &rarr; jasper</td><td>seen</td><td>XXVI</td><td>she waits in the churchyard for him</td></tr>
+<tr><td>grewgious &rarr; jasper</td><td>seen</td><td>XXVIII</td><td>a dry interview, every word a suspicion</td></tr>
+<tr><td>jasper &rarr; puffer</td><td>seen</td><td>XXXIX</td><td>she corners him in the gatehouse passage</td></tr>
+<tr><td>crisparkle &rarr; jasper</td><td>seen</td><td>XLVI</td><td>he comes up the tower to the broken man</td></tr>
+<tr><td>jasper &rarr; neville</td><td>seen</td><td>XXX</td><td>he calls, and provokes him into a street scene</td></tr>
+<tr><td>grewgious &rarr; rosa</td><td>sworn</td><td>IX</td><td>her guardian, bound by her father’s trust</td></tr>
+<tr><td>crisparkle &rarr; neville</td><td>seen</td><td>XV</td><td>he stands by the young man suspected</td></tr>
+<tr><td>neville &rarr; rosa</td><td>seen</td><td>VIII</td><td>he admires her, and quarrels on her behalf</td></tr>
+<tr><td>jasper &rarr; durdles</td><td>seen</td><td>XII</td><td>the moonlight expedition through crypt and tower</td></tr>
+<tr><td>durdles &rarr; deputy</td><td>handed</td><td>XXXIII</td><td>money left on the sick boy’s bed</td></tr>
+<tr><td>sapsea &rarr; datchery</td><td>seen</td><td>XVIII</td><td>the Mayor patronises the new settler</td></tr>
+<tr><td>datchery &rarr; puffer</td><td>handed</td><td>XXVII</td><td>tea and tobacco for her cough</td></tr>
+<tr><td>datchery &rarr; bazzard</td><td>found</td><td>XLIII</td><td>the wig off; the buffer is the clerk</td></tr>
+<tr><td>bazzard &rarr; grewgious</td><td>sworn</td><td>XI</td><td>his clerk, and witness to the ring</td></tr></table>
+</details>
+
+<details class="clue-table">
+  <summary>The unpaid, and the doubled - the room's own notes</summary>
+  <table>
+<tr><th>item</th><th>planted</th><th>what it promised</th><th>why it is left</th><th>what would have paid it</th></tr>
+<tr><td>The mulled wine and the goblet</td><td>VIII (and XIV)</td><td>That the drink was drugged, and that the drug might be traced in what was left of it.</td><td>Its only payment is Jasper’s confession, and this ledger does not count a confession as payment.</td><td>The goblet, or its dregs, found in the gatehouse ruins; or the opium-bottle proved to be his.</td></tr>
+<tr><td>Jasper’s own opium pipe</td><td>V</td><td>That his private drug, the pipe filled from a locked press, would come into evidence.</td><td>It is never recovered. The pipes that matter afterwards are the opium-woman’s, not his.</td><td>The pipe or its ashes found among his leavings in the crypt, or in the burnt gatehouse.</td></tr>
+<tr><td>The opium-woman’s buried life</td><td>I</td><td>That the woman who understands the crime has a history of her own behind it.</td><td>Left by design: she keeps her own counsel, and the book never opens her.</td><td>Nothing. It is a hanging shadow, not a debt; any explanation would pay it falsely.</td></tr>
+<tr><td>The Mayor’s certainty that he had caught the murderer</td><td>IV, XVIII</td><td>That his long arm would be shown to have reached the truth.</td><td>Left open as comedy: the town laughs behind his back, but never corrects him to his face.</td><td>A public correction--which never comes. Only the bust, and the boys’ laughter.</td></tr>
+</table>
+  <table>
+<tr><th>item</th><th>first use</th><th>second use</th><th>whether the second adds a function or repeats the first</th></tr>
+<tr><td>The opium pipe</td><td>I, XXIII--the den: she fills it, he smokes</td><td>XLV--the tower: she lights it, he confesses</td><td>Adds a function: the instrument that muddled him is turned to make him speak. It is her pipe both times, but the work is reversed.</td></tr>
+<tr><td>Rosa’s portrait</td><td>II--Jasper alone, worshipping the daub</td><td>VIII--Jasper again, while Ned jokes; then XLVIII, the burnt frame</td><td>The second repeats the first; only the burnt frame in XLVIII adds a function.</td></tr>
+<tr><td>The sun-dial</td><td>XIX--Jasper declares himself by it</td><td>LIV--Rosa stands there, free of him</td><td>Adds: the place of the declaration becomes the place of release.</td></tr>
+<tr><td>The warm vault door</td><td>XXIV--Sapsea feels the heat of it</td><td>XXV, XXVIII, XXXI--Durdles, Grewgious’s note, Datchery’s score</td><td>Repeats: the same evidence four times, each time louder. The sieve at XXXV is what adds.</td></tr>
+<tr><td>“When the wicked man--”</td><td>I--the choir’s intonation over the dreamer</td><td>XLV--Jasper sings it on the tower</td><td>Adds: the book’s first words become his own sentence, answered in his own voice.</td></tr>
+<tr><td>The three-and-sixpence</td><td>XIV--Edwin’s alms to the woman</td><td>L--the exact fare paid her again, and kept unspent</td><td>Adds: the same sum returns as a memorial, and she will not spend it.</td></tr>
+<tr><td>The black scarf</td><td>XIV--worn at the throat</td><td>XXXIV--a shred on the vault nail; XXXIX--torn off</td><td>Adds: the shred from the tomb is matched to the throat it came from.</td></tr>
+<tr><td>Durdles’s “I don’t like it”</td><td>XXIV--of the vault</td><td>XXXI and XXXV--again, and again</td><td>Repeats: the same gothic note three times. A costume, not a clue.</td></tr>
+</table>
+</details>
+
 <h2>The prompt (short version)</h2>
 
 <p>The first message is the whole instrument, and it is short enough to read in full on the page. It carries the errand, the rules of the memory, the shape of the book, the tests and the honesty rules at once, because a mind reads its first message as the frame of everything after it: a vague opening is answered with a vague book. We wrote it as a <em>loop with gates</em> &mdash; write, audit against the printed evidence, repair, and never claim a pass the test did not give &mdash; so that the mind could fail in a way the record would show. The rest is in the log.</p>
@@ -391,5 +583,7 @@ is. He must not be able to tell a new chapter from a printed one.</code></pre>
 </div>
 
 </main>
+<script src="vendor/d3.v7.min.js"></script>
+<script src="js/clue-graph.js"></script>
 </body>
 </html>

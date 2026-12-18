@@ -75,7 +75,7 @@
       - THE SHELF IS NOT THE BOOK: the other novels are testimony, not a
         template.
 
-    The full texts are in the repository, not printed here.
+    The full texts are not printed here: this is the public copy, and the working file carries them.
   </memory>
 
 </mind>
