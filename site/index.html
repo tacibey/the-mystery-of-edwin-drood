@@ -166,8 +166,8 @@
 
   .clue-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 1.2rem; align-items: start; margin: 1.2rem 0 1rem; }
   @media (max-width: 62rem) { .clue-wrap { grid-template-columns: 1fr; } }
-  .clue-graph { width: 100%; background: var(--soft); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
-  .clue-graph svg { width: 100%; height: auto; display: block; }
+  .clue-graph { width: 100%; background: var(--soft); border: 1px solid var(--rule); border-radius: 4px; overflow-x: auto; }
+  .clue-graph svg { width: 100%; height: auto; display: block; min-width: 560px; }
   .clue-panel { font-size: .82rem; line-height: 1.45; color: var(--faded); border-left: 2px solid var(--rule);
     padding-left: .9rem; max-height: 34rem; overflow: auto; }
   .clue-panel h4 { margin: 0 0 .2rem; color: var(--ink); font-weight: 400; font-size: 1rem; }
@@ -179,18 +179,21 @@
   .lg { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin: 0 .25rem 0 .7rem; vertical-align: -1px; }
   .lg--dickens { background: var(--ink); } .lg--completion { background: var(--accent); }
   .lg--unpaid { border: 1px dashed var(--faded); } .lg--person { border: 1.5px solid var(--ink); background: transparent; }
-  .gnode circle { fill: var(--accent); stroke: var(--accent); stroke-width: 1; cursor: pointer; }
-  .gnode[data-status="paid-by-Dickens"] circle { fill: var(--ink); stroke: var(--ink); }
-  .gnode[data-status="unpaid"] circle { fill: var(--paper); stroke: var(--faded); stroke-dasharray: 3 2; }
-  .gnode--person circle { fill-opacity: .18; stroke-width: 1.7; }
-  .gnode text { font: 8.5px var(--mono); fill: var(--ink); pointer-events: none; }
-  .gedge { stroke: var(--rule); stroke-width: .7; opacity: .85; }
-  .gedge--hidden { stroke-dasharray: 2 2; }
-  .gedge--broken { stroke: var(--accent); }
-  .arrowhead { fill: var(--rule); }
-  .gnode.dim, .gedge.dim { opacity: .1; }
-  .gnode.hot circle { stroke: var(--accent); stroke-width: 2.6; }
-  .gedge.hot { stroke: var(--accent); opacity: 1; stroke-width: 1.4; }
+  .gaxis line { stroke: var(--rule); stroke-width: .5; opacity: .55; }
+  .gaxis text { font: 8px var(--mono); fill: var(--faded); }
+  .gaxis .gcut { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 3; opacity: .85; }
+  .gaxis .gcutlabel { font: 7.5px var(--mono); fill: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+  .grow { cursor: pointer; }
+  .growlabel { font: 9px var(--mono); fill: var(--ink); }
+  .growline { stroke-width: 1.1; fill: none; }
+  .grow--paid-by-completion .growline, .grow--paid-by-completion .gdot { stroke: var(--accent); fill: var(--accent); }
+  .grow--paid-by-Dickens .growline, .grow--paid-by-Dickens .gdot { stroke: var(--ink); fill: var(--ink); }
+  .grow--unpaid .growline { stroke: var(--faded); stroke-dasharray: 3 2; }
+  .grow--unpaid .gdot { fill: var(--paper); stroke: var(--faded); }
+  .grow--doubled .growline, .grow--doubled .gdot { stroke: var(--faded); fill: var(--faded); }
+  .grow.dim { opacity: .16; }
+  .grow.hot .growline { stroke-width: 2.4; }
+  .grow.hot .growlabel { fill: var(--accent); }
   .clue-table { margin: 1.4rem 0; }
   .clue-table summary { cursor: pointer; font-family: var(--mono); font-size: .7rem; letter-spacing: .12em;
     text-transform: uppercase; color: var(--faded); }
@@ -351,7 +354,7 @@
 
 <h2 class="accent-h" id="ledger">The clue ledger</h2>
 
-<p>Every object, name, place and promise the book plants, and the chapter where each is paid - drawn as the graph it is. A clue that merely comes back is a miser counting the same coin twice; a clue that is paid returns with a <em>new function</em>. The colours say who paid. Hover or click a node: the panel gives its chapters and every change of hand.</p>
+<p>Every object, name, place and promise the book plants, and the chapter where each is paid - drawn as the graph it is. A clue that merely comes back is a miser counting the same coin twice; a clue that is paid returns with a <em>new function</em>. The colours say who paid. Hover or click a row: the panel gives its chapters and every change of hand.</p>
 
 <div class="clue-wrap">
   <div class="clue-graph" id="clue-graph"></div>
@@ -360,7 +363,7 @@
   </aside>
 </div>
 
-<p class="clue-legend"><span class="lg lg--dickens"></span> paid by Dickens's own chapters <span class="lg lg--completion"></span> paid by the completion <span class="lg lg--unpaid"></span> left open <span class="lg lg--person"></span> a person (ringed)</p>
+<p class="clue-legend">Each line runs from the chapter that plants an entry to the chapter that pays it. <span class="lg lg--dickens"></span> paid by Dickens's own chapters <span class="lg lg--completion"></span> paid by the completion <span class="lg lg--unpaid"></span> left open</p>
 
 <details class="clue-table">
   <summary>The graph as tables - 38 entries, 81 changes of hand</summary>

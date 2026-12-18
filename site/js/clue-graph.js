@@ -1,7 +1,10 @@
-// The clue ledger as a graph: every object, person, document and place that is
-// planted and paid, with the chapter where each changes hands. D3, no build.
-// The colours come from CSS variables (see the page's style), so the graph
-// follows the paper and the dark theme without being redrawn.
+// The clue ledger, drawn as a ledger: one row per entry, the chapter that plants
+// it on the left of the row, the chapter that pays it on the right, and the line
+// between them. No force layout, nothing to overlap: a chart you can read at a
+// glance and check against the tables below it.
+//
+// Colours come from CSS variables (see the page's style), so the chart follows
+// the paper and the dark theme without being redrawn.
 
 (async () => {
   const host = document.getElementById('clue-graph');
@@ -11,104 +14,98 @@
   try {
     data = await (await fetch('/data/clue-graph.json')).json();
   } catch (e) {
-    host.textContent = 'The graph could not be loaded; the table below carries the same entries.';
+    host.textContent = 'The chart could not be loaded; the tables below carry the same entries.';
     return;
   }
 
   const panel = document.getElementById('clue-panel');
-  const nodes = data.nodes.map((n) => ({ ...n }));
-  const edges = data.edges.map((e) => ({ ...e }));
-  const byId = new Map(nodes.map((n) => [n.id, n]));
-  for (const e of edges) {
-    const a = byId.get(e.from), b = byId.get(e.to);
-    if (a && b) { (a.out ||= []).push({ ...e, other: b }); (b.in ||= []).push({ ...e, other: a }); }
-  }
-  const degree = (n) => (n.in?.length || 0) + (n.out?.length || 0);
+  const ROMAN = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+  const toInt = (s) => {
+    const m = String(s || '').toUpperCase().match(/[IVXLC]+/);
+    if (!m) return null;
+    let total = 0, prev = 0;
+    for (const ch of [...m[0]].reverse()) {
+      const v = ROMAN[ch] || 0;
+      total += v < prev ? -v : v;
+      prev = Math.max(prev, v);
+    }
+    return total;
+  };
 
-  const W = 900, H = 620;
-  const zoomLayer = d3.select(host).append('svg')
+  const rows = data.nodes.map((n) => ({
+    ...n, a: toInt(n.planted), b: toInt(n.paid),
+    chapters: data.edges.filter((e) => e.from === n.id || e.to === n.id),
+  }));
+  const MAXCH = Math.max(57, ...rows.map((r) => Math.max(r.a || 0, r.b || 0)));
+  rows.sort((x, y) => (x.a || 99) - (y.a || 99) || (x.b || 99) - (y.b || 99));
+
+  const labelW = 190, pad = 18, rowH = 17, top = 46;
+  const W = 760, H = top + rows.length * rowH + 26;
+  const x = d3.scaleLinear().domain([1, MAXCH]).range([labelW + pad, W - pad]);
+
+  const svg = d3.select(host).append('svg')
     .attr('viewBox', `0 0 ${W} ${H}`)
-    .attr('preserveAspectRatio', 'xMidYMid meet')
     .attr('role', 'img')
-    .attr('aria-label', 'The clue ledger of The Mystery of Edwin Drood as a graph');
-  const root = zoomLayer.append('g');
+    .attr('aria-label', 'Each clue of The Mystery of Edwin Drood: the chapter that plants it, the chapter that pays it');
 
-  zoomLayer.call(d3.zoom().scaleExtent([0.4, 4]).on('zoom', (ev) => root.attr('transform', ev.transform)));
+  // the chapter axis, and the line where Dickens stops
+  const axis = svg.append('g').attr('class', 'gaxis');
+  for (let c = 5; c <= MAXCH; c += 5) {
+    axis.append('line').attr('x1', x(c)).attr('x2', x(c))
+      .attr('y1', top - 12).attr('y2', H - 18);
+    axis.append('text').attr('x', x(c)).attr('y', top - 18).attr('text-anchor', 'middle').text(c);
+  }
+  axis.append('line').attr('class', 'gcut')
+    .attr('x1', x(23.5)).attr('x2', x(23.5)).attr('y1', top - 26).attr('y2', H - 14);
+  axis.append('text').attr('class', 'gcutlabel').attr('x', x(23.5) - 6).attr('y', top - 30)
+    .attr('text-anchor', 'end').text('Dickens stops here');
+  axis.append('text').attr('class', 'gcutlabel').attr('x', x(23.5) + 6).attr('y', top - 30)
+    .text('the completion');
 
-  const defs = zoomLayer.append('defs');
-  defs.append('marker')
-    .attr('id', 'arrow').attr('viewBox', '0 -4 8 8').attr('refX', 12).attr('refY', 0)
-    .attr('markerWidth', 5).attr('markerHeight', 5).attr('orient', 'auto')
-    .append('path').attr('d', 'M0,-4L8,0L0,4').attr('class', 'arrowhead');
-
-  const link = root.append('g').selectAll('line').data(edges).join('line')
-    .attr('class', (d) => `gedge gedge--${d.kind}`)
-    .attr('marker-end', 'url(#arrow)');
-
-  const node = root.append('g').selectAll('g').data(nodes).join('g')
-    .attr('class', (d) => `gnode gnode--${d.kind}`)
-    .attr('data-status', (d) => d.status)
+  const row = svg.append('g').selectAll('g').data(rows).join('g')
+    .attr('class', (d) => `grow grow--${d.status}`)
+    .attr('transform', (d, i) => `translate(0,${top + i * rowH})`)
     .attr('tabindex', 0)
     .attr('role', 'button')
-    .attr('aria-label', (d) => `${d.label}: planted ${d.planted}, paid ${d.paid}, ${d.status}`)
-    .call(d3.drag()
-      .on('start', (ev, d) => { if (!ev.active) sim.alphaTarget(0.25).restart(); d.fx = d.x; d.fy = d.y; })
-      .on('drag', (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
-      .on('end', (ev, d) => { if (!ev.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+    .attr('aria-label', (d) => `${d.label}: planted ${d.planted || '-'}, paid ${d.paid || '-'}`);
 
-  node.append('circle').attr('r', (d) => 6 + Math.sqrt(degree(d)) * 2.1);
-  node.append('text')
-    .attr('class', 'glabel')
-    .attr('x', (d) => 8 + Math.sqrt(degree(d)) * 2.1)
-    .attr('y', 3)
-    .text((d) => (d.label.length > 26 ? d.label.slice(0, 25) + '…' : d.label));
+  row.append('text').attr('class', 'growlabel').attr('x', labelW).attr('y', 4)
+    .attr('text-anchor', 'end')
+    .text((d) => (d.label.length > 30 ? d.label.slice(0, 29) + '\u2026' : d.label));
 
-  const showPanel = (d) => {
+  row.append('line').attr('class', 'growline')
+    .attr('x1', (d) => (d.a ? x(d.a) : labelW + pad))
+    .attr('x2', (d) => (d.b ? x(d.b) : W - pad))
+    .attr('y1', 0).attr('y2', 0);
+
+  row.append('circle').attr('class', 'gdot gdot--a')
+    .attr('cx', (d) => (d.a ? x(d.a) : labelW + pad)).attr('cy', 0).attr('r', 2.6);
+  row.append('circle').attr('class', 'gdot gdot--b')
+    .attr('cx', (d) => (d.b ? x(d.b) : W - pad)).attr('cy', 0).attr('r', 2.6);
+
+  const show = (d) => {
     if (!panel) return;
-    const list = [...(d.out || []).map((e) => ({ ...e, dir: '→' })), ...(d.in || []).map((e) => ({ ...e, dir: '←' }))];
     panel.innerHTML = '';
     const h = document.createElement('h4');
     h.textContent = d.label;
     const meta = document.createElement('p');
     meta.className = 'clue-meta';
-    meta.textContent = `${d.kind} · planted ${d.planted || '—'} · paid ${d.paid || '—'} · ${d.status.replaceAll('-', ' ')}`;
+    meta.textContent = `${d.kind} · planted ${d.planted || '-'} · paid ${d.paid || '-'} · ${d.status.replaceAll('-', ' ')}`;
     const ul = document.createElement('ul');
-    for (const e of list) {
+    for (const e of d.chapters) {
       const li = document.createElement('li');
-      li.innerHTML = `<span class="clue-ch">${e.chapter}</span> ${e.dir} ${e.other.label} <em>(${e.kind})</em> ${e.note ? '— ' + e.note : ''}`;
+      li.innerHTML = `<span class="clue-ch">${e.chapter}</span> ${e.from === d.id ? '→' : '←'} ${e.from === d.id ? e.to : e.from} <em>(${e.kind})</em>${e.note ? ' — ' + e.note : ''}`;
       ul.append(li);
     }
     panel.append(h, meta, ul);
   };
-
-  const focusOn = (d) => {
-    const near = new Set([d.id]);
-    (d.out || []).forEach((e) => near.add(e.other.id));
-    (d.in || []).forEach((e) => near.add(e.other.id));
-    node.classed('dim', (n) => !near.has(n.id)).classed('hot', (n) => n.id === d.id);
-    link.classed('dim', (e) => e.from !== d.id && e.to !== d.id)
-      .classed('hot', (e) => e.from === d.id || e.to === d.id);
-    showPanel(d);
+  const focus = (d) => {
+    row.classed('dim', (r) => r !== d).classed('hot', (r) => r === d);
+    show(d);
   };
-  const clearFocus = () => {
-    node.classed('dim', false).classed('hot', false);
-    link.classed('dim', false).classed('hot', false);
-  };
-
-  node.on('click', (ev, d) => { ev.stopPropagation(); focusOn(d); });
-  node.on('keydown', (ev, d) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); focusOn(d); } });
-  node.on('mouseenter', (ev, d) => focusOn(d));
-  node.on('mouseleave', () => {});
-  zoomLayer.on('click', () => { clearFocus(); if (panel) panel.innerHTML = '<p class="clue-meta">Pick a node: the chapter that plants it, the chapter that pays it, and every change of hand.</p>'; });
-
-  const sim = d3.forceSimulation(nodes)
-    .force('link', d3.forceLink(edges).id((d) => d.id).distance(60).strength(0.35))
-    .force('charge', d3.forceManyBody().strength(-220))
-    .force('center', d3.forceCenter(W / 2, H / 2))
-    .force('collide', d3.forceCollide().radius((d) => 18 + Math.sqrt(degree(d)) * 2.1))
-    .on('tick', () => {
-      link.attr('x1', (d) => d.source.x).attr('y1', (d) => d.source.y)
-        .attr('x2', (d) => d.target.x).attr('y2', (d) => d.target.y);
-      node.attr('transform', (d) => `translate(${d.x},${d.y})`);
-    });
+  row.on('mouseenter', (ev, d) => focus(d));
+  row.on('focus', (ev, d) => focus(d));
+  row.on('click', (ev, d) => { ev.stopPropagation(); focus(d); });
+  row.on('keydown', (ev, d) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); focus(d); } });
+  svg.on('click', () => row.classed('dim', false).classed('hot', false));
 })();
