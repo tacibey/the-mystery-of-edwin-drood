@@ -171,14 +171,12 @@
   <p class="kicker">Completing a 156-year mystery</p>
   <h1>The Mystery of Edwin Drood</h1>
   <p class="subtitle">Charles Dickens &middot; the last novel, carried to its end</p>
-  <p class="byline">with Savant (subq-savant-1.4) &middot; creative direction Taci Yalcin &middot; 2026</p>
+  <p class="byline">with Savant (subq-savant-1.4) &middot; Creative Direction: Taci Yalcin &middot; 2026</p>
 </header>
 
 <main>
 
 <p class="lede drop">Dickens died with the last number unwritten. Six of the twelve numbers were printed: Cloisterham and its Cathedral, the opium den at the end of the night, a boy gone on Christmas Eve, a choirmaster who sings the service and dreams of a grave. What follows them here is the book carried to its end by a mind that holds the whole book, and six of Dickens's novels beside it, in one context &mdash; no search, no fragments, the whole memory in mind.</p>
-
-<aside>More than two and a half million tokens of Dickens's own prose in a single window is not retrieval. It is memory.</aside>
 
 <h2 class="accent-h">The story (1870)</h2>
 
@@ -230,6 +228,33 @@
 
 <p>What <code>dickens.mind.txt</code> (<code>subq-savant-1.4</code>) <span class="accent">added</span>, and no spoiler here: six numbers more, in the book's own breath. It read the unfinished book first and six of Dickens's novels beside it, all at once, and settled the things the printed pages leave open - who carried the knowledge, what the lime kept, whose hand the wound was from - by what the book <span class="accent">pays for</span>, never by surprise. The ending was chosen from the book's own evidence, paid clue by clue, and <span class="accent">tested blind</span>. The proof is in the repository; the answer is in the reader.</p>
 
+<h2 class="accent-h">Two runs, one solution</h2>
+
+<p>Two independent runs were made of the same book, in different harnesses, with different sessions and different working records. Neither read the other. <span class="win">They agree on the solution in its essentials</span> and differ only where the printed book leaves the choice open &mdash; the pattern a real solution makes, and the strongest evidence we have that the answer is carried by the book and not by a guess. <span class="small">The book published here is the <strong>first run</strong> (OpenCode), marked &#9670;.</span></p>
+
+<div class="spoiler">
+  <input type="checkbox" id="sp">
+  <label for="sp"><span class="switch" aria-hidden="true"></span> <span class="warn">Spoiler alert</span> &mdash; show the solution</label>
+  <table class="spoil">
+    <thead><tr><th>The question</th><th>First run (OpenCode) &#9670;</th><th>Second run (Pi)</th></tr></thead>
+    <tbody>
+      <tr class="same"><td>Who killed Edwin Drood?</td><td>John Jasper</td><td>John Jasper</td></tr>
+      <tr class="same"><td>With what?</td><td>the black silk scarf, opium in the wine</td><td>the black silk scarf, opium in the wine</td></tr>
+      <tr class="same"><td>Hidden how?</td><td>in a tomb, under quick-lime</td><td>in a tomb, under quick-lime</td></tr>
+      <tr><td>Where?</td><td>Mrs Sapsea's monument, in the churchyard</td><td>the bishop's tomb, in the crypt</td></tr>
+      <tr class="same"><td>The watch and shirt-pin?</td><td>thrown into the Weir, to counterfeit a drowning</td><td>thrown into the Weir, to counterfeit a drowning</td></tr>
+      <tr><td>Who is Datchery?</td><td><span class="win">Bazzard</span>, Grewgious's clerk</td><td><span class="win">Bazzard</span>, chosen on what he would pay</td></tr>
+      <tr><td>The ring?</td><td><span class="win">unknown to Jasper</span>; stays in the tomb and returns to Grewgious</td><td><span class="win">unknown to Jasper</span>; stays in its case in his breast</td></tr>
+      <tr><td>Jasper's end?</td><td>a fall from the tower</td><td>his own hand, the opium pipe</td></tr>
+      <tr><td>Chapters written / words</td><td>34 / 88,185</td><td>40 / 87,615</td></tr>
+      <tr><td>The blind gauntlet</td><td>lost, not claimed</td><td>lost, not claimed</td></tr>
+      <tr class="pub"><td></td><td>&#9670; published here</td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Both runs also keep the printed book unaltered: the twenty-three chapters of Dickens in each assembled text were checked word for word against the Gutenberg text and found identical (five-word overlap 1.000 in every chapter). The difference between the runs is in the writing, never in the book they were given.</p>
+
 <h2 class="accent-h">Three passages</h2>
 
 <p>You need not read two hundred thousand words to feel what the memory did. These three are from the written chapters, each with the scene it stands in &mdash; one grotesque, one bare, one on a headstone.</p>
@@ -252,6 +277,30 @@
   </figure>
 
 </div>
+
+<h2 class="accent-h">The run</h2>
+
+<p>It was not one turn, and not one session. The book was written in an OpenCode session that ran for hours and read <strong>eleven and a half million tokens</strong> of prompt; while it was making its last checks OpenCode failed and closed itself, and a second session was opened to finish and to check the whole &mdash; that is the one that wrote the final report, and it is still open. Fifteen more sessions were the critics and the passes: the blind gauntlets, the cast pass, the continuity pass, the clue ledger.</p>
+
+<table>
+  <thead><tr><th>The run, as the session record counts it</th><th style="text-align:right"></th></tr></thead>
+  <tbody>
+    <tr><td>Model</td><td class="n">SubQ Savant 1.4 (variant max)</td></tr>
+    <tr><td>Sessions, in the book's own folder</td><td class="n">17</td></tr>
+    <tr><td>Model turns</td><td class="n">327</td></tr>
+    <tr><td>Tokens read in all, input and cached prefix together</td><td class="n">862,537,265</td></tr>
+    <tr><td>&mdash; served from the prefix cache</td><td class="n">806,968,576</td></tr>
+    <tr><td>&mdash; new input</td><td class="n">55,568,689</td></tr>
+    <tr><td>Output tokens</td><td class="n">205,791</td></tr>
+    <tr><td>Reasoning tokens</td><td class="n">411,636</td></tr>
+    <tr><td>Average read per turn</td><td class="n">2.64M</td></tr>
+    <tr><td>Wall clock <span class="small">(Pacific, the contest's clock)</span></td><td class="n">16 h 19 m (17 Dec, 10:00 &rarr; 18:21)</td></tr>
+    <tr><td>The writing session alone</td><td class="n">176 turns &middot; 12.0M new &middot; 496M cached</td></tr>
+    <tr><td>The finishing session</td><td class="n">70 turns &middot; 11.4M new &middot; 181M cached</td></tr>
+  </tbody>
+</table>
+
+<p class="small" style="font-style:italic">The eight hundred million is not eight hundred million words of prose. Every turn re-reads the whole memory &mdash; about 2.6 million tokens &mdash; and the cache serves it again: 327 turns &times; 2.6M &asymp; 860M. The count is filtered to the book's own folder: nine hundred other sessions on the same laptop are not in it. The finishing session was still open when this was counted (18 December 2026), so its totals grow; the prose it produced does not.</p>
 
 <h2>Memory in mind</h2>
 
@@ -309,64 +358,13 @@ The bar is the printed book itself: a reader with the printed Dickens
 beside him, same evening, same chair, and he is not told where the join
 is. He must not be able to tell a new chapter from a printed one.</code></pre>
 
-<h2 class="accent-h">The run</h2>
-
-<p>It was not one turn, and not one session. The book was written in an OpenCode session that ran for hours and read <strong>eleven and a half million tokens</strong> of prompt; while it was making its last checks OpenCode failed and closed itself, and a second session was opened to finish and to check the whole &mdash; that is the one that wrote the final report, and it is still open. Fifteen more sessions were the critics and the passes: the blind gauntlets, the cast pass, the continuity pass, the clue ledger.</p>
-
-<table>
-  <thead><tr><th>The run, as the session record counts it</th><th style="text-align:right"></th></tr></thead>
-  <tbody>
-    <tr><td>Model</td><td class="n">SubQ Savant 1.4 (variant max)</td></tr>
-    <tr><td>Sessions, in the book's own folder</td><td class="n">17</td></tr>
-    <tr><td>Model turns</td><td class="n">327</td></tr>
-    <tr><td>Tokens read in all, input and cached prefix together</td><td class="n">862,537,265</td></tr>
-    <tr><td>&mdash; served from the prefix cache</td><td class="n">806,968,576</td></tr>
-    <tr><td>&mdash; new input</td><td class="n">55,568,689</td></tr>
-    <tr><td>Output tokens</td><td class="n">205,791</td></tr>
-    <tr><td>Reasoning tokens</td><td class="n">411,636</td></tr>
-    <tr><td>Average read per turn</td><td class="n">2.64M</td></tr>
-    <tr><td>Wall clock <span class="small">(Pacific, the contest's clock)</span></td><td class="n">16 h 19 m (17 Dec, 10:00 &rarr; 18:21)</td></tr>
-    <tr><td>The writing session alone</td><td class="n">176 turns &middot; 12.0M new &middot; 496M cached</td></tr>
-    <tr><td>The finishing session</td><td class="n">70 turns &middot; 11.4M new &middot; 181M cached</td></tr>
-  </tbody>
-</table>
-
-<p class="small" style="font-style:italic">The eight hundred million is not eight hundred million words of prose. Every turn re-reads the whole memory &mdash; about 2.6 million tokens &mdash; and the cache serves it again: 327 turns &times; 2.6M &asymp; 860M. The count is filtered to the book's own folder: nine hundred other sessions on the same laptop are not in it. The finishing session was still open when this was counted (18 December 2026), so its totals grow; the prose it produced does not.</p>
-
-<h2 class="accent-h">Two runs, one solution</h2>
-
-<p>Two independent runs were made of the same book, in different harnesses, with different sessions and different working records. Neither read the other. They agree on the solution <span class="win">in its essentials</span> and differ only where the printed book leaves the choice open &mdash; the pattern a real solution makes, and the strongest evidence we have that the answer is carried by the book and not by a guess. <span class="small">The book published here is the <strong>first run</strong> (OpenCode), marked &#9670;.</span></p>
-
-<div class="spoiler">
-  <input type="checkbox" id="sp">
-  <label for="sp"><span class="switch" aria-hidden="true"></span> <span class="warn">Spoiler alert</span> &mdash; show the solution</label>
-  <table class="spoil">
-    <thead><tr><th>The question</th><th>First run (OpenCode) &#9670;</th><th>Second run (Pi)</th></tr></thead>
-    <tbody>
-      <tr class="same"><td>Who killed Edwin Drood?</td><td>John Jasper</td><td>John Jasper</td></tr>
-      <tr class="same"><td>With what?</td><td>the black silk scarf, opium in the wine</td><td>the black silk scarf, opium in the wine</td></tr>
-      <tr class="same"><td>Hidden how?</td><td>in a tomb, under quick-lime</td><td>in a tomb, under quick-lime</td></tr>
-      <tr><td>Where?</td><td>Mrs Sapsea's monument, in the churchyard</td><td>the bishop's tomb, in the crypt</td></tr>
-      <tr class="same"><td>The watch and shirt-pin?</td><td>thrown into the Weir, to counterfeit a drowning</td><td>thrown into the Weir, to counterfeit a drowning</td></tr>
-      <tr><td>Who is Datchery?</td><td>Bazzard, Grewgious's clerk</td><td>Bazzard, chosen on what he would pay</td></tr>
-      <tr><td>The ring?</td><td>unknown to Jasper; stays in the tomb and returns to Grewgious</td><td>unknown to Jasper; stays in its case in his breast</td></tr>
-      <tr><td>Jasper's end?</td><td>a fall from the tower</td><td>his own hand, the opium pipe</td></tr>
-      <tr><td>Chapters written / words</td><td>34 / 88,185</td><td>40 / 87,615</td></tr>
-      <tr><td>The blind gauntlet</td><td>lost, not claimed</td><td>lost, not claimed</td></tr>
-      <tr class="pub"><td></td><td>&#9670; published here</td><td></td></tr>
-    </tbody>
-  </table>
-</div>
-
-<p>Both runs also keep the printed book unaltered: the twenty-three chapters of Dickens in each assembled text were checked word for word against the Gutenberg text and found identical (five-word overlap 1.000 in every chapter). The difference between the runs is in the writing, never in the book they were given.</p>
-
 <h2 class="accent-h">What the runs did not win</h2>
 
 <p class="lesson">A machine can carry a voice for a page and fail it on the next: the exactness of a feeling is the last thing it learns and the first thing it fakes. Call it the <strong>Dickens Test</strong>, as there is a Turing Test &mdash; not <em>can it be told from a machine</em>, but <em>does it leave behind something it did not put there</em>. A machine may pass the first and fail the second for a long time yet. What it still needs is an essence it cannot borrow, and that is a loss worth writing down.</p>
 
 <p>Neither run passed the blind gauntlet, and neither claims to. A critic, given one printed passage and one written passage with the labels stripped, chose the printed Dickens every time it ran, and called the continuation a good pastiche. Both records say so in their own words, with the repairs made afterwards and the tests not run. A loss written down is worth more than a won sentence that is false.</p>
 
-<p>The format is not the property of one book. <a href="format/"><code>.mind.txt</code></a> is a single file that carries a mind and its memory together &mdash; and the same shape holds for any mind whose works survive: <em>Shakespeare, Einstein, Epictetus</em>. <a href="format/">More on the format &rarr;</a></p>
+<p>The format is not the property of one book. <a href="https://format.mindtxt.workers.dev/"><code>.mind.txt</code></a> is a single file that carries a mind and its memory together &mdash; and the same shape holds for any mind whose works survive: <em>Shakespeare, Einstein, Epictetus</em>. <a href="https://format.mindtxt.workers.dev/">More on the format &rarr;</a></p>
 
 <div class="reader-cta">
   <a class="btn-read" href="book/" target="_blank" rel="noopener">Read the book &rarr;</a>
@@ -385,10 +383,10 @@ is. He must not be able to tell a new chapter from a printed one.</code></pre>
 <div class="colophon">
   <p><em>The Mystery of Edwin Drood</em>, by Charles Dickens, completed with Savant.</p>
   <p>Mind architecture: <code>dickens.mind.txt</code> &mdash; the <code>.mind.txt</code> format.</p>
-  <p>Creative Direction: Taci Yalcin (ex Leo Burnett). Model: Savant, subq-savant-1.4. Built for the Contextmaxxing Competition, 2026.</p>
+  <p>Creative Direction: <a href="https://x.com/tacibey" target="_blank" rel="noopener">Taci Yalcin</a> (ex Leo Burnett). Model: Savant, subq-savant-1.4. Built for the Contextmaxxing Competition, 2026.</p>
   <div class="footer-links">
     <a href="https://github.com/tacibey/the-mystery-of-edwin-drood">GitHub &mdash; the book, the records, the site</a>
-    <a href="dickens.mind.txt">dickens.mind.txt</a>
+    <a href="https://format.mindtxt.workers.dev/">mind.txt</a>
   </div>
 </div>
 
