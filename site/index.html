@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mystery of Edwin Drood - Charles Dickens - memory in mind</title>
+<meta name="description" content="Charles Dickens's unfinished last novel, carried to its end by a mind that holds the whole of Dickens in one context. A .mind.txt demonstration.">
+<meta name="theme-color" content="#fffff8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23fffff8'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%237a2e2e' font-family='Georgia,serif'%3ED%3C/text%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: "et-book"; src: url("et-book-roman.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "et-book"; src: url("et-book-italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: "et-book"; src: url("et-book-bold.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
+
+  :root {
+    --paper: #fffff8;
+    --ink: #111111;
+    --faded: #5a5650;
+    --rule: #dcd7c8;
+    --soft: #f3efe2;
+    --accent: #7a2e2e;
+    --link: #2e4a7a;
+    --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14140f;
+      --ink: #e8e4d8;
+      --faded: #a09a8b;
+      --rule: #3a382f;
+      --soft: #1d1d16;
+      --accent: #c98a6a;
+      --link: #9db4e8;
+    }
+  }
+
+  html { font-size: 100%; }
+  body {
+    margin: 0;
+    padding: 0 4vw 6rem;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: et-book, Palatino, "Palatino Linotype", Georgia, serif;
+    font-size: 1.35rem;
+    line-height: 1.6;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  main, header, footer { max-width: 55rem; margin: 0 auto; }
+  header { padding: 5rem 0 1rem; }
+  h1, h2, h3 { font-weight: 400; line-height: 1.2; margin: 0; }
+  h1 { font-size: 2.6rem; letter-spacing: .01em; }
+  h2 { font-size: 1.6rem; margin-top: 3.6rem; }
+  h3 { font-size: 1.1rem; margin-top: 2.2rem; font-style: italic; }
+  .kicker {
+    margin: 0 0 .6rem;
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .subtitle { margin: .5rem 0 0; font-style: italic; font-size: 1.4rem; color: var(--faded); }
+  .byline { margin: .9rem 0 0; font-size: .95rem; color: var(--faded); }
+  .rule { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+  p { margin: 0 0 1.1rem; }
+  .lede { font-size: 1.5rem; }
+  .drop::first-letter {
+    float: left;
+    font-size: 4.4rem;
+    line-height: .8;
+    padding: .1em .12em 0 0;
+    color: var(--accent);
+  }
+  aside {
+    float: right; clear: right;
+    width: 33%; margin-right: -38%;
+    margin-top: .4rem; margin-bottom: 1rem;
+    font-size: .82rem; line-height: 1.45; color: var(--faded);
+  }
+  @media (max-width: 70rem) {
+    aside { float: none; width: auto; margin: 1rem 0 1.4rem; padding-left: 1rem; border-left: 2px solid var(--rule); }
+  }
+  a { color: var(--link); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--link) 40%, transparent); }
+  a:hover { border-bottom-color: var(--link); }
+  em { font-style: italic; }
+  code { font-family: var(--mono); font-size: .78em; background: var(--soft); padding: .1em .35em; border-radius: 3px; }
+  pre {
+    font-family: var(--mono);
+    font-size: .72rem;
+    line-height: 1.55;
+    background: var(--soft);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1.1rem 1.25rem;
+    overflow-x: auto;
+    margin: 1.2rem 0 1.6rem;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  pre .c { color: var(--faded); }
+  pre .a { color: var(--accent); }
+  table { border-collapse: collapse; font-size: .95rem; margin: 1rem 0 1.6rem; width: 100%; }
+  th, td { text-align: left; padding: .3rem .9rem .3rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 400; font-style: italic; color: var(--faded); }
+  td.n { text-align: right; font-family: var(--mono); font-size: .78rem; white-space: nowrap; }
+  .colophon { margin-top: 4rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); font-size: .9rem; color: var(--faded); }
+  .colophon p { margin: .25rem 0; }
+  .footer-links { display: flex; gap: 1.6rem; flex-wrap: wrap; margin-top: 1.2rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+  .exhibit-label { font-family: var(--mono); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--faded); margin: 2.2rem 0 .3rem; }
+  .poster { font-size: 1.35rem; line-height: 1.5; }
+  .reader-cta { display: flex; align-items: baseline; gap: 1.2rem; flex-wrap: wrap; margin: 1.6rem 0 2rem; }
+  .btn-read {
+    display: inline-block; padding: .55rem 1.3rem;
+    border: 1px solid var(--accent); border-radius: 999px;
+    color: var(--accent); font-family: var(--mono); font-size: .75rem;
+    letter-spacing: .12em; text-transform: uppercase;
+  }
+  .btn-read:hover { background: var(--accent); color: var(--paper); }
+  .reader-cta span { font-size: .9rem; font-style: italic; color: var(--faded); }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="kicker">A mind, one file</p>
+  <h1>The Mystery of Edwin Drood</h1>
+  <p class="subtitle">Charles Dickens &middot; the last novel, carried to its end</p>
+  <p class="byline">with Savant (subq-savant-1.4) &middot; creative direction Taci Yalcin &middot; 2026</p>
+</header>
+
+<main>
+
+<p class="lede drop">Dickens died with the last number unwritten. Six of twelve were printed: Cloisterham and its Cathedral, the opium den at the end of the night, a boy gone on Christmas Eve, a choirmaster who sings the service and dreams of a grave. What follows them here is the book carried to its end by a mind that holds the whole of Dickens in one context &mdash; no search, no fragments, the whole memory in mind.</p>
+
+<aside>Two and a half million tokens of Dickens's own prose in a single window is not retrieval. It is memory.</aside>
+
+<h2>The story</h2>
+
+<p class="poster"><em>Cloisterham, a cathedral town. A young man gone on Christmas Eve. A choirmaster who sings the service by day and smokes opium by night. A ring, a watch, a scarf, a girl with a paper in her bosom, and a heap of quick-lime in a churchyard.</em></p>
+
+<p><strong>What we have:</strong> the six numbers Dickens printed - the inn and its masks, the crypt and its stones, the wedding that was a lie, and a town that has already decided who is guilty.</p>
+
+<p><strong>What is missing:</strong> the rest. He died with the last number unwritten. Nobody knows what he meant to do - not his friend, not his biographers, not the two hundred years since. The mystery is unfinished, and that is the reason to read it: the answer is still owed.</p>
+
+<h2>Finale</h2>
+
+<p>What <code>dickens.mind.txt</code> (<code>subq-savant-1.4</code>) added, and no spoiler here: six numbers more, in the book's own breath. It read the unfinished book first and six of Dickens's novels beside it, all at once, and settled the things the printed pages leave open - who carried the knowledge, what the lime kept, whose hand the wound was from - by what the book pays for, never by surprise. The ending was chosen from the book's own evidence, paid clue by clue, and tested blind. The proof is in the repository; the answer is in the reader.</p>
+
+<div class="reader-cta">
+  <a class="btn-read" href="book/">Read the book &rarr;</a>
+  <span>the completion, in the site's own type, with your place kept</span>
+</div>
+
+<h2>Memory in mind</h2>
+
+<p>The mind is asked once. Everything it knows of the man is already in the window: his cadence, his comedy, his fog, his sums, his long sentences that turn like a street. The unfinished book is placed first, and decides; the novels from the same hand testify beside it. The memory was not assembled for it: the Dickens mind chose which of its own books it would carry.</p>
+
+<table>
+  <thead><tr><th>The memory</th><th style="text-align:right">tokens</th></tr></thead>
+  <tbody>
+    <tr><td><em>The Mystery of Edwin Drood</em> &mdash; the unfinished book</td><td class="n">134,802</td></tr>
+    <tr><td><em>Our Mutual Friend</em></td><td class="n">452,740</td></tr>
+    <tr><td><em>Bleak House</em></td><td class="n">484,829</td></tr>
+    <tr><td><em>Little Dorrit</em></td><td class="n">470,115</td></tr>
+    <tr><td><em>Great Expectations</em></td><td class="n">248,623</td></tr>
+    <tr><td><em>Martin Chuzzlewit</em></td><td class="n">470,054</td></tr>
+    <tr><td><em>Barnaby Rudge</em></td><td class="n">354,651</td></tr>
+    <tr><td><strong>Total in one context</strong></td><td class="n"><strong>2,615,814</strong></td></tr>
+  </tbody>
+</table>
+
+<h2>The format: <code>.mind.txt</code></h2>
+
+<p>A mind is one file. The architecture is written above, the memory below, and the two are read as one document. The <code>.mind.txt</code> format was invented here, for this book: a single text file that is at once the system prompt, the persona and the library. It is plain text, it is diffable, it is yours to read to the last line.</p>
+
+<p class="exhibit-label">dickens.mind.txt &mdash; the shape of the file</p>
+<pre><code><span class="a">&lt;mind</span> name="Charles Dickens"
+      architecture="MIND UNIVERSAL COGNITIVE OPERATING SYSTEM PROMPT"
+      edition="v1.1-DROOD"<span class="a">&gt;</span>
+
+  <span class="a">&lt;description&gt;</span>  who this mind is                          <span class="a">&lt;/description&gt;</span>
+  <span class="a">&lt;kernel&gt;</span>       one address &middot; one life &middot; one period           <span class="a">&lt;/kernel&gt;</span>
+  <span class="a">&lt;identity&gt;</span>     how the life is carried                     <span class="a">&lt;/identity&gt;</span>
+  <span class="a">&lt;commission&gt;</span>   the errand: complete Edwin Drood             <span class="a">&lt;/commission&gt;</span>
+  <span class="a">&lt;book&gt;</span>         the unfinished book, its weather            <span class="a">&lt;/book&gt;</span>
+  <span class="a">&lt;cast&gt;</span>         its people, held by their functions         <span class="a">&lt;/cast&gt;</span>
+  <span class="a">&lt;shelf&gt;</span>        its kin; and what is not on the shelf        <span class="a">&lt;/shelf&gt;</span>
+  <span class="a">&lt;questions&gt;</span>    what the writer must answer privately      <span class="a">&lt;/questions&gt;</span>
+  <span class="a">&lt;craft&gt;</span>        the number, the four voices, the ear        <span class="a">&lt;/craft&gt;</span>
+  <span class="a">&lt;procedure&gt;</span>    how the work is done, in order              <span class="a">&lt;/procedure&gt;</span>
+  <span class="a">&lt;ledger&gt;</span>       what is spent and what is owed             <span class="a">&lt;/ledger&gt;</span>
+  <span class="a">&lt;forbidden&gt;</span>    what this book never does                  <span class="a">&lt;/forbidden&gt;</span>
+  <span class="a">&lt;tests&gt;</span>        how a page is judged                       <span class="a">&lt;/tests&gt;</span>
+  <span class="a">&lt;import&gt;</span>       the record, imported as particulars         <span class="a">&lt;/import&gt;</span>
+  <span class="a">&lt;method&gt;</span>       burn &middot; separate &middot; conflict &middot; count &middot; speak  <span class="a">&lt;/method&gt;</span>
+  <span class="a">&lt;deliberation&gt;</span> the demands that press on the answer        <span class="a">&lt;/deliberation&gt;</span>
+  <span class="a">&lt;voice&gt;</span>        idiolect is syntax, not a word list         <span class="a">&lt;/voice&gt;</span>
+  <span class="a">&lt;limits&gt;</span>       what is answered and what is refused        <span class="a">&lt;/limits&gt;</span>
+  <span class="a">&lt;close&gt;</span>        the posture the answer leaves              <span class="a">&lt;/close&gt;</span>
+  <span class="a">&lt;check&gt;</span>        the last gates                              <span class="a">&lt;/check&gt;</span>
+
+  <span class="a">&lt;memory&gt;</span>       two million six hundred thousand tokens      <span class="a">&lt;/memory&gt;</span>
+
+<span class="a">&lt;/mind&gt;</span></code></pre>
+
+<h2>AGENTS.md, light</h2>
+
+<p>What OpenCode loads is the same file, assembled: the architecture, and inside it the memory block.</p>
+
+<p class="exhibit-label">AGENTS.md &mdash; architecture + memory</p>
+<pre><code>AGENTS.md  =  dickens.mind.txt  +  the memory block
+
+<span class="a">&lt;mind</span> name="Charles Dickens" <span class="a">&gt;</span>
+  <span class="c">&lt;!-- the twenty sections above: kernel, commission, book, cast ... --&gt;</span>
+  <span class="a">&lt;memory&gt;</span>
+    CONTENTS        the book at hand first, then six novels
+    HOW TO USE IT   read, don't recite &middot; the unfinished book decides
+                    &middot; no contraband &middot; the shelf is not the book
+    ==== The Mystery of Edwin Drood ====
+    <span class="c">... 2,615,814 tokens of Dickens's own prose ...</span>
+  <span class="a">&lt;/memory&gt;</span>
+<span class="a">&lt;/mind&gt;</span></code></pre>
+
+<h2>dickens.mind.txt, light memory</h2>
+
+<p>The public copy of the memory, titles only: the corpus itself is in the repository, not printed here.</p>
+
+<p class="exhibit-label">&lt;memory&gt; &mdash; titles only</p>
+<pre><code><span class="a">&lt;memory&gt;</span>
+  CONTENTS (the book at hand first):
+    1. The Mystery of Edwin Drood     134,802 tokens
+    2. Our Mutual Friend             452,740
+    3. Bleak House                   484,829
+    4. Little Dorrit                 470,115
+    5. Great Expectations            248,623
+    6. Martin Chuzzlewit             470,054
+    7. Barnaby Rudge                 354,651
+  Total: 2,615,814 tokens of my own prose.
+
+  <span class="c">The full texts are in the repository, not printed here.</span>
+<span class="a">&lt;/memory&gt;</span></code></pre>
+
+<h2>The prompt</h2>
+
+<p>The first message is the brief, and it is short enough to read in full on the page. The rest is in the log.</p>
+
+<pre><code>You are Charles Dickens. You are operating under AGENTS.md,
+it is your system prompt, it is your mind.
+
+# The first round
+
+Read this before you write a word. The folder holds two files:
+`AGENTS.md`, which is your mind, and `the-mystery-of-edwin-drood.md`,
+which is the book. ...
+
+The bar is the printed book itself: a reader with the printed Dickens
+beside him, same evening, same chair, and he is not told where the join
+is. He must not be able to tell a new chapter from a printed one.</code></pre>
+
+<h2>The run</h2>
+
+<p>OpenCode, the model Savant (<code>subq-savant-1.4</code>), reasoning at full effort, one window of four million tokens. The work is checked the way the book would check it: a blind critic is given two passages, stripped of their labels, one printed and one written, and asked which is Dickens. The critic never learns which is ours. Its picks, its reasons, the repairs and the losses are appended to the log &mdash; a loss recorded is worth more than a won sentence that is false.</p>
+
+<p>The full session log, the corpus, the counters, the gauntlet and the proof are in the repository. Nothing is claimed that is not written down.</p>
+
+<h2>The run, counted</h2>
+
+<p>The numbers are the book's own, from the final table of the run: twenty-three printed chapters, thirty-four written ones, fifty-seven in all. No chapter was cut and none was padded to fill a number.</p>
+
+<table>
+  <thead><tr><th></th><th>chapters</th><th style="text-align:right">words</th></tr></thead>
+  <tbody>
+    <tr><td>Printed by Dickens</td><td>23</td><td class="n">&mdash;</td></tr>
+    <tr><td>Written by the mind</td><td>34</td><td class="n">88,185</td></tr>
+    <tr><td><strong>The whole book</strong></td><td><strong>57</strong></td><td class="n"><strong>183,911</strong></td></tr>
+  </tbody>
+</table>
+
+<h2>Two runs, one solution</h2>
+
+<p>Two independent runs were made of the same book, in different harnesses (OpenCode and Pi), with different sessions and different working records. Neither read the other. They agree on the solution in its essentials and differ only where the printed book leaves the choice open &mdash; which is the pattern a real solution makes, and the strongest evidence we have that the answer is carried by the book and not by a guess.</p>
+
+<table>
+  <thead><tr><th>The question</th><th>First run</th><th>Second run</th></tr></thead>
+  <tbody>
+    <tr><td>Who killed Edwin Drood?</td><td>John Jasper</td><td>John Jasper</td></tr>
+    <tr><td>With what?</td><td>the black silk scarf, opium in the wine</td><td>the black silk scarf, opium in the wine</td></tr>
+    <tr><td>Hidden how?</td><td>in a tomb, under quick-lime</td><td>in a tomb, under quick-lime</td></tr>
+    <tr><td>Where?</td><td>Mrs Sapsea's monument, in the churchyard</td><td>the bishop's tomb, in the crypt</td></tr>
+    <tr><td>The watch and shirt-pin?</td><td>thrown into the Weir, to counterfeit a drowning</td><td>thrown into the Weir, to counterfeit a drowning</td></tr>
+    <tr><td>Who is Datchery?</td><td>Bazzard, Grewgious's clerk</td><td>Bazzard, chosen on what he would pay</td></tr>
+    <tr><td>The ring?</td><td>unknown to Jasper; stays in the tomb and returns to Grewgious</td><td>unknown to Jasper; stays in its case in his breast</td></tr>
+    <tr><td>Jasper's end?</td><td>a fall from the tower</td><td>his own hand, the opium pipe</td></tr>
+    <tr><td>Chapters written / words</td><td>34 / 88,185</td><td>40 / 87,615</td></tr>
+    <tr><td>The blind gauntlet</td><td>lost, not claimed</td><td>lost, not claimed</td></tr>
+  </tbody>
+</table>
+
+<p>Both runs also keep the printed book unaltered: the twenty-three chapters of Dickens in each assembled text were checked word for word against the Gutenberg text and found identical (five-word overlap 1.000 in every chapter). The difference between the runs is in the writing, never in the book they were given.</p>
+
+<h2>What the runs did not win</h2>
+
+<p>Neither run passed the blind gauntlet, and neither claims to. A critic, given one printed passage and one written passage with the labels stripped, chose the printed Dickens every time it ran, and called the continuation a good pastiche. Both records say so in their own words, with the repairs made afterwards and the tests not run. A loss written down is worth more than a won sentence that is false.</p>
+
+<div class="colophon">
+  <p><em>The Mystery of Edwin Drood</em>, by Charles Dickens, completed with Savant.</p>
+  <p>Mind architecture and memory: <code>dickens.mind.txt</code> &mdash; the <code>.mind.txt</code> format.</p>
+  <p>Creative direction: Taci Yalcin (ex Leo Burnett). Model: Savant, subq-savant-1.4. Built for the Contextmaxxing Competition, 2026.</p>
+  <div class="footer-links">
+    <a href="https://github.com/tacibey/mind.txt">GitHub &mdash; full format &amp; session log</a>
+    <a href="dickens.mind.txt">dickens.mind.txt</a>
+  </div>
+</div>
+
+</main>
+</body>
+</html>
