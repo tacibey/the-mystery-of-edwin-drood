@@ -19,3 +19,9 @@ article.chapter p:first-of-type::first-letter { font-size:3.4rem; line-height:.8
 .toc ol { list-style:none; padding:0; }
 .toc li { margin:.35rem 0; }
 .toc-n { font-family:ui-monospace,Menlo,monospace; font-size:.7rem; color:var(--accent); margin-right:.6rem; display:inline-block; min-width:3.2rem; }
+.toc-who, .who { font-style: italic; font-size: .78rem; color: var(--faded); }
+.who { margin: -.8rem 0 1.8rem; }
+.toc li { margin: .5rem 0; }
+.contest { margin: 2.2rem 0 0; font-family: ui-monospace, Menlo, monospace; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; }
+.contest a { color: var(--faded); border-bottom: 0; }
+.contest a:hover { color: var(--accent); }
