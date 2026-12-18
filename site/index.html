@@ -224,6 +224,45 @@
 
 <span class="a">&lt;/mind&gt;</span></code></pre>
 
+<h2>Memory in mind</h2>
+
+<p>The mind is asked once. Everything it knows of the man is already in the window: his cadence, his comedy, his fog, his sums, his long sentences that turn like a street. The unfinished book is placed first, and decides; the novels from the same hand testify beside it. The memory was not assembled for it: the Dickens mind chose which of its own books it would carry.</p>
+
+
+
+<h2>AGENTS.md &mdash; architecture + memory</h2>
+
+<p>What OpenCode loads is the same file, assembled: the architecture, and inside it the memory block.</p>
+
+<p class="exhibit-label">AGENTS.md &mdash; architecture + memory</p>
+<pre><code>AGENTS.md  =  dickens.mind.txt  +  the memory block
+
+<span class="a">&lt;mind</span> name="Charles Dickens" <span class="a">&gt;</span>
+  <span class="c">&lt;!-- the twenty sections above: kernel, commission, book, cast ... --&gt;</span>
+  <span class="a">&lt;memory&gt;</span>
+    CONTENTS        the book at hand first, then six novels
+    HOW TO USE IT   read, don't recite &middot; the unfinished book decides
+                    &middot; no contraband &middot; the shelf is not the book
+    ==== The Mystery of Edwin Drood ====
+    <span class="c">... 2,615,814 tokens of Dickens's own prose ...</span>
+  <span class="a">&lt;/memory&gt;</span>
+<span class="a">&lt;/mind&gt;</span></code></pre>
+
+<table>
+  <thead><tr><th>The memory</th><th style="text-align:right">tokens</th></tr></thead>
+  <tbody>
+    <tr><td><em>The Mystery of Edwin Drood</em> &mdash; the unfinished book</td><td class="n">134,802</td></tr>
+    <tr><td><em>Our Mutual Friend</em></td><td class="n">452,740</td></tr>
+    <tr><td><em>Bleak House</em></td><td class="n">484,829</td></tr>
+    <tr><td><em>Little Dorrit</em></td><td class="n">470,115</td></tr>
+    <tr><td><em>Great Expectations</em></td><td class="n">248,623</td></tr>
+    <tr><td><em>Martin Chuzzlewit</em></td><td class="n">470,054</td></tr>
+    <tr><td><em>Barnaby Rudge</em></td><td class="n">354,651</td></tr>
+    <tr><td><strong>Total in one context</strong></td><td class="n"><strong>2,615,814</strong></td></tr>
+    <tr><td colspan="2" class="mem-note">Every book on this shelf was chosen by dickens.mind.txt itself.</td></tr>
+  </tbody>
+</table>
+
 <h2 class="accent-h">Finale</h2>
 
 <p>What <code>dickens.mind.txt</code> (<code>subq-savant-1.4</code>) <span class="accent">added</span>, and no spoiler here: six numbers more, in the book's own breath. It read the unfinished book first and six of Dickens's novels beside it, all at once, and settled the things the printed pages leave open - who carried the knowledge, what the lime kept, whose hand the wound was from - by what the book <span class="accent">pays for</span>, never by surprise. The ending was chosen from the book's own evidence, paid clue by clue, and <span class="accent">tested blind</span>. The proof is in the repository; the answer is in the reader.</p>
@@ -278,6 +317,23 @@
 
 </div>
 
+<h2>The prompt (short version)</h2>
+
+<p>The first message is the whole instrument, and it is short enough to read in full on the page. It carries the errand, the rules of the memory, the shape of the book, the tests and the honesty rules at once, because a mind reads its first message as the frame of everything after it: a vague opening is answered with a vague book. We wrote it as a <em>loop with gates</em> &mdash; write, audit against the printed evidence, repair, and never claim a pass the test did not give &mdash; so that the mind could fail in a way the record would show. The rest is in the log.</p>
+
+<pre><code>You are Charles Dickens. You are operating under AGENTS.md,
+it is your system prompt, it is your mind.
+
+# The first round
+
+Read this before you write a word. The folder holds two files:
+`AGENTS.md`, which is your mind, and `the-mystery-of-edwin-drood.md`,
+which is the book. ...
+
+The bar is the printed book itself: a reader with the printed Dickens
+beside him, same evening, same chair, and he is not told where the join
+is. He must not be able to tell a new chapter from a printed one.</code></pre>
+
 <h2 class="accent-h">The run</h2>
 
 <p>It was not one turn, and not one session. The book was written in an OpenCode session that ran for hours and read <strong>eleven and a half million tokens</strong> of prompt; while it was making its last checks OpenCode failed and closed itself, and a second session was opened to finish and to check the whole &mdash; that is the one that wrote the final report, and it is still open. Fifteen more sessions were the critics and the passes: the blind gauntlets, the cast pass, the continuity pass, the clue ledger.</p>
@@ -301,62 +357,6 @@
 </table>
 
 <p class="small" style="font-style:italic">The eight hundred million is not eight hundred million words of prose. Every turn re-reads the whole memory &mdash; about 2.6 million tokens &mdash; and the cache serves it again: 327 turns &times; 2.6M &asymp; 860M. The count is filtered to the book's own folder: nine hundred other sessions on the same laptop are not in it. The finishing session was still open when this was counted (18 December 2026), so its totals grow; the prose it produced does not.</p>
-
-<h2>Memory in mind</h2>
-
-<p>The mind is asked once. Everything it knows of the man is already in the window: his cadence, his comedy, his fog, his sums, his long sentences that turn like a street. The unfinished book is placed first, and decides; the novels from the same hand testify beside it. The memory was not assembled for it: the Dickens mind chose which of its own books it would carry.</p>
-
-
-
-<h2>AGENTS.md &mdash; architecture + memory</h2>
-
-<p>What OpenCode loads is the same file, assembled: the architecture, and inside it the memory block.</p>
-
-<p class="exhibit-label">AGENTS.md &mdash; architecture + memory</p>
-<pre><code>AGENTS.md  =  dickens.mind.txt  +  the memory block
-
-<span class="a">&lt;mind</span> name="Charles Dickens" <span class="a">&gt;</span>
-  <span class="c">&lt;!-- the twenty sections above: kernel, commission, book, cast ... --&gt;</span>
-  <span class="a">&lt;memory&gt;</span>
-    CONTENTS        the book at hand first, then six novels
-    HOW TO USE IT   read, don't recite &middot; the unfinished book decides
-                    &middot; no contraband &middot; the shelf is not the book
-    ==== The Mystery of Edwin Drood ====
-    <span class="c">... 2,615,814 tokens of Dickens's own prose ...</span>
-  <span class="a">&lt;/memory&gt;</span>
-<span class="a">&lt;/mind&gt;</span></code></pre>
-
-<table>
-  <thead><tr><th>The memory</th><th style="text-align:right">tokens</th></tr></thead>
-  <tbody>
-    <tr><td><em>The Mystery of Edwin Drood</em> &mdash; the unfinished book</td><td class="n">134,802</td></tr>
-    <tr><td><em>Our Mutual Friend</em></td><td class="n">452,740</td></tr>
-    <tr><td><em>Bleak House</em></td><td class="n">484,829</td></tr>
-    <tr><td><em>Little Dorrit</em></td><td class="n">470,115</td></tr>
-    <tr><td><em>Great Expectations</em></td><td class="n">248,623</td></tr>
-    <tr><td><em>Martin Chuzzlewit</em></td><td class="n">470,054</td></tr>
-    <tr><td><em>Barnaby Rudge</em></td><td class="n">354,651</td></tr>
-    <tr><td><strong>Total in one context</strong></td><td class="n"><strong>2,615,814</strong></td></tr>
-    <tr><td colspan="2" class="mem-note">Every book on this shelf was chosen by dickens.mind.txt itself.</td></tr>
-  </tbody>
-</table>
-
-<h2>The prompt (short version)</h2>
-
-<p>The first message is the whole instrument, and it is short enough to read in full on the page. It carries the errand, the rules of the memory, the shape of the book, the tests and the honesty rules at once, because a mind reads its first message as the frame of everything after it: a vague opening is answered with a vague book. We wrote it as a <em>loop with gates</em> &mdash; write, audit against the printed evidence, repair, and never claim a pass the test did not give &mdash; so that the mind could fail in a way the record would show. The rest is in the log.</p>
-
-<pre><code>You are Charles Dickens. You are operating under AGENTS.md,
-it is your system prompt, it is your mind.
-
-# The first round
-
-Read this before you write a word. The folder holds two files:
-`AGENTS.md`, which is your mind, and `the-mystery-of-edwin-drood.md`,
-which is the book. ...
-
-The bar is the printed book itself: a reader with the printed Dickens
-beside him, same evening, same chair, and he is not told where the join
-is. He must not be able to tell a new chapter from a printed one.</code></pre>
 
 <h2 class="accent-h">What the runs did not win</h2>
 
