@@ -82,6 +82,17 @@
     aside { float: none; width: auto; margin: 1rem 0 1.4rem; padding-left: 1rem; border-left: 2px solid var(--rule); }
   }
   .accent { color: var(--accent); font-style: italic; }
+  .passages { margin: 2.4rem 0 1rem; }
+  .passage { margin: 0 0 3.2rem; }
+  .passage blockquote {
+    margin: 0 0 .7rem; padding: 0 0 0 1.4rem; border-left: 2px solid var(--accent);
+    font-style: italic; font-size: 1.5rem; line-height: 1.42; color: var(--ink);
+  }
+  .passage blockquote::before { content: "\201C"; color: var(--accent); margin-right: .1em; }
+  .passage blockquote::after  { content: "\201D"; color: var(--accent); }
+  .passage figcaption { font-size: .88rem; line-height: 1.5; color: var(--faded); padding-left: 1.4rem; }
+  .passage .p-n { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; color: var(--accent); margin-right: .5rem; }
+  .passage .p-ch { font-style: italic; }
   .small { font-size: .82rem; color: var(--faded); }
   .spoiler { margin: 1.4rem 0 1.8rem; }
   .spoiler input { position: absolute; opacity: 0; width: 0; height: 0; }
@@ -206,6 +217,29 @@
 <h2 class="accent-h">Finale</h2>
 
 <p>What <code>dickens.mind.txt</code> (<code>subq-savant-1.4</code>) <span class="accent">added</span>, and no spoiler here: six numbers more, in the book's own breath. It read the unfinished book first and six of Dickens's novels beside it, all at once, and settled the things the printed pages leave open - who carried the knowledge, what the lime kept, whose hand the wound was from - by what the book <span class="accent">pays for</span>, never by surprise. The ending was chosen from the book's own evidence, paid clue by clue, and <span class="accent">tested blind</span>. The proof is in the repository; the answer is in the reader.</p>
+
+<h2 class="accent-h">Three passages</h2>
+
+<p>A judge need not read two hundred thousand words to feel what the memory did. These three are from the written chapters, each with the scene it stands in &mdash; one grotesque, one bare, one on a headstone.</p>
+
+<div class="passages">
+
+  <figure class="passage">
+    <blockquote>There's more under than over. There's more below than above, in Cloisterham.</blockquote>
+    <figcaption><span class="p-n">I</span>Durdles, in his brick workshop among the tombstones, over brandy, telling Mr. Datchery what the Cathedral is like once you have been down in it. <span class="p-ch">Chapter XXV</span></figcaption>
+  </figure>
+
+  <figure class="passage">
+    <blockquote>I loved him.</blockquote>
+    <figcaption><span class="p-n">II</span>John Jasper, in the gatehouse passage at night, cornered by the opium-woman after she has named aloud what he did &mdash; the two bare words wrung out of him in place of a denial. <span class="p-ch">Chapter XXXIX</span></figcaption>
+  </figure>
+
+  <figure class="passage">
+    <blockquote>He was beloved of many, and he never knew all of it.</blockquote>
+    <figcaption><span class="p-n">III</span>Mr. Grewgious's epitaph for Edwin Drood, cut on the headstone in Cloisterham churchyard &mdash; the old lawyer chose the words himself, and was not quite sure of them even then. <span class="p-ch">Chapter LVI</span></figcaption>
+  </figure>
+
+</div>
 
 <h2>Memory in mind</h2>
 
