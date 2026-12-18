@@ -19,6 +19,9 @@ article.chapter p:first-of-type::first-letter { font-size:3.4rem; line-height:.8
 .toc ol { list-style:none; padding:0; }
 .toc li { margin:.35rem 0; }
 .toc-n { font-family:ui-monospace,Menlo,monospace; font-size:.7rem; color:var(--accent); margin-right:.6rem; display:inline-block; min-width:3.2rem; }
+.cover-plate { margin: 0 0 3rem; }
+.cover-plate img { width: 100%; max-width: 22rem; display: block; border: 1px solid var(--rule); }
+.cover-plate figcaption { font-style: italic; font-size: .8rem; color: var(--faded); margin-top: .5rem; max-width: 22rem; }
 .toc-who, .who { font-style: italic; font-size: .78rem; color: var(--faded); }
 .who { margin: -.8rem 0 1.8rem; }
 .toc li { margin: .5rem 0; }
