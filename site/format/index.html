@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>.mind.txt - one file for a mind and its memory</title>
+<meta name="description" content="The .mind.txt format: a single plain-text file that carries a mind's architecture and its memory together, read as one document.">
+<meta name="theme-color" content="#fffff8">
+<style>
+  @font-face { font-family: "et-book"; src: url("../et-book-roman.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "et-book"; src: url("../et-book-italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+  :root { --paper:#fffff8; --ink:#111; --faded:#5a5650; --rule:#dcd7c8; --soft:#f3efe2; --accent:#7a2e2e; --link:#2e4a7a; }
+  @media (prefers-color-scheme: dark) { :root { --paper:#14140f; --ink:#e8e4d8; --faded:#a09a8b; --rule:#3a382f; --soft:#1d1d16; --accent:#c98a6a; --link:#9db4e8; } }
+  body { margin:0; padding:0 5vw 6rem; background:var(--paper); color:var(--ink); font:1.3rem/1.6 "et-book",Palatino,Georgia,serif; }
+  main { max-width: 42rem; margin: 0 auto; }
+  header { padding: 4rem 0 1rem; }
+  h1 { font-weight: 400; font-size: 2.4rem; line-height: 1.1; margin: 0 0 .4rem; }
+  h2 { font-weight: 400; font-style: italic; font-size: 1.5rem; margin: 2.8rem 0 .4rem; }
+  .kicker { font-family: ui-monospace, Menlo, monospace; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin: 0 0 .6rem; }
+  .sub { color: var(--faded); font-style: italic; margin: 0; }
+  p { margin: 0 0 1.1rem; }
+  a { color: var(--link); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--link) 40%, transparent); }
+  pre { font-family: ui-monospace, Menlo, monospace; font-size: .72rem; line-height: 1.55; background: var(--soft); border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1.2rem; overflow-x: auto; }
+  .accent { color: var(--accent); font-style: italic; }
+  .note { font-size: .85rem; font-style: italic; color: var(--faded); }
+  footer { margin-top: 4rem; border-top: 1px solid var(--rule); padding-top: 1.2rem; font-size: .85rem; color: var(--faded); }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="kicker">The format</p>
+  <h1>.mind.txt</h1>
+  <p class="sub">One file for a mind and its memory.</p>
+</header>
+
+<p>A <code>.mind.txt</code> is one plain-text file, and it is two things at once: the <span class="accent">architecture</span> written above &mdash; who the mind is, how it argues, what it will not do &mdash; and the <span class="accent">memory</span> written below, the works themselves, whole, in the same document. It is read as one thing, in one request.</p>
+
+<pre>&lt;mind name="..."&gt;
+  &lt;kernel&gt;    one address &middot; one life &middot; one period   &lt;/kernel&gt;
+  &lt;identity&gt;  how the life is carried                &lt;/identity&gt;
+  &lt;method&gt;    burn &middot; separate &middot; conflict &middot; count  &lt;/method&gt;
+  &lt;voice&gt;     idiolect is syntax, not a word list  &lt;/voice&gt;
+  &lt;limits&gt;    what is answered and what is refused &lt;/limits&gt;
+
+  &lt;memory&gt;    the works, whole, with a map        &lt;/memory&gt;
+&lt;/mind&gt;</pre>
+
+<p>This is a <span class="accent">Memory-in-Mind</span> architecture: the memory is not a database beside the model, fetched by a search; it is inside the request, and the mind can cross it in one thought. It is diffable, it is readable to the last line, and it belongs to the reader.</p>
+
+<p>One file per mind: the same shape holds for any mind whose works survive. <em class="note">It was made for Dickens and The Mystery of Edwin Drood; nothing in it is particular to him &mdash; Shakespeare, Einstein or Epictetus would sit in the same file.</em></p>
+
+<h2>What is in the file</h2>
+
+<p>The architecture is a series of named sections, each a rule rather than a description: the kernel (what is fixed), the identity (how a life is imported), the method (how an answer is made), the voice (how it speaks), the limits (what it refuses), the close (what posture it ends in). The memory is a corpus with its own map, its own chapter marks and its own colophon stating what is not included &mdash; so that an absence can be scoped, and never guessed.</p>
+
+<footer>
+  <p>Made with SubQ Savant. The Drood mind: <a href="../">dickens.mindtxt.workers.dev</a>.</p>
+</footer>
+</main>
+</body>
+</html>
