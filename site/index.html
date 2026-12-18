@@ -287,19 +287,21 @@ is. He must not be able to tell a new chapter from a printed one.</code></pre>
   <thead><tr><th>The run, as the session record counts it</th><th style="text-align:right"></th></tr></thead>
   <tbody>
     <tr><td>Model</td><td class="n">SubQ Savant 1.4 (variant max)</td></tr>
-    <tr><td>Sessions</td><td class="n">17</td></tr>
-    <tr><td>Model turns</td><td class="n">324</td></tr>
-    <tr><td>Input tokens, total</td><td class="n">52,664,358</td></tr>
-    <tr><td>Prefix reads served from cache <span class="small">(the same memory, re-read at every turn)</span></td><td class="n">806,966,784</td></tr>
-    <tr><td>Output tokens</td><td class="n">205,304</td></tr>
+    <tr><td>Sessions, in the book's own folder</td><td class="n">17</td></tr>
+    <tr><td>Model turns</td><td class="n">327</td></tr>
+    <tr><td>Tokens read in all, input and cached prefix together</td><td class="n">862,537,265</td></tr>
+    <tr><td>&mdash; served from the prefix cache</td><td class="n">806,968,576</td></tr>
+    <tr><td>&mdash; new input</td><td class="n">55,568,689</td></tr>
+    <tr><td>Output tokens</td><td class="n">205,791</td></tr>
     <tr><td>Reasoning tokens</td><td class="n">411,636</td></tr>
+    <tr><td>Average read per turn</td><td class="n">2.64M</td></tr>
     <tr><td>Wall clock</td><td class="n">16 h (17 Dec 13:00 &rarr; 18 Dec 05:21)</td></tr>
-    <tr><td>The writing session alone</td><td class="n">176 turns &middot; 11,966,958 in</td></tr>
-    <tr><td>The finishing session</td><td class="n">70 turns &middot; 8,448,612 in &middot; 2,906,015 context (69%)</td></tr>
+    <tr><td>The writing session alone</td><td class="n">176 turns &middot; 12.0M new &middot; 496M cached</td></tr>
+    <tr><td>The finishing session</td><td class="n">70 turns &middot; 11.4M new &middot; 181M cached</td></tr>
   </tbody>
 </table>
 
-<p class="small" style="font-style:italic">The same 2.6 million tokens of memory are re-read at every turn; that is why the cached reads run to eight hundred million while the prose is only two hundred thousand tokens long.</p>
+<p class="small" style="font-style:italic">The eight hundred million is not eight hundred million words of prose. Every turn re-reads the whole memory &mdash; about 2.6 million tokens &mdash; and the cache serves it again: 327 turns &times; 2.6M &asymp; 860M. The count is filtered to the book's own folder: nine hundred other sessions on the same laptop are not in it. The finishing session was still open when this was counted (18 December 2026), so its totals grow; the prose it produced does not.</p>
 
 <h2 class="accent-h">Two runs, one solution</h2>
 
