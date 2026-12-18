@@ -50,7 +50,7 @@
   header { padding: 5rem 0 1rem; }
   h1, h2, h3 { font-weight: 400; line-height: 1.2; margin: 0; }
   h1 { font-size: 2.6rem; letter-spacing: .01em; }
-  h2 { font-size: 1.6rem; margin-top: 3.6rem; }
+  h2 { font-size: 1.6rem; margin-top: 3.6rem; color: var(--accent); }
   h3 { font-size: 1.1rem; margin-top: 2.2rem; font-style: italic; }
   .kicker {
     margin: 0 0 .6rem;
@@ -82,6 +82,16 @@
     aside { float: none; width: auto; margin: 1rem 0 1.4rem; padding-left: 1rem; border-left: 2px solid var(--rule); }
   }
   .accent { color: var(--accent); font-style: italic; }
+  :root { --win: #4d7a5c; }
+  @media (prefers-color-scheme: dark) { :root { --win: #86b294; } }
+  .spoil tr.same td:nth-child(2), .spoil tr.same td:nth-child(3) { color: var(--win); }
+  .spoil tr.pub td { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--accent); border-bottom: 0; padding-top: .9rem; }
+  .mem-note { color: var(--accent); font-style: italic; font-size: .85rem; border-bottom: 0; padding-top: .7rem; }
+  .booktail { margin: 2rem 0 1rem; }
+  .book-cover { margin: .4rem 0 0; }
+  .book-cover img { width: 100%; max-width: 17rem; display: block; border: 1px solid var(--rule); }
+  .book-cover figcaption { font-style: italic; font-size: .8rem; color: var(--faded); margin-top: .5rem; max-width: 17rem; }
   .passages { margin: 2.4rem 0 1rem; }
   .passage { margin: 0 0 3.2rem; }
   .passage blockquote {
@@ -156,7 +166,7 @@
 <body>
 
 <header>
-  <p class="kicker">Completing</p>
+  <p class="kicker">Completing a 156-year mystery</p>
   <h1>The Mystery of Edwin Drood</h1>
   <p class="subtitle">Charles Dickens &middot; the last novel, carried to its end</p>
   <p class="byline">with Savant (subq-savant-1.4) &middot; creative direction Taci Yalcin &middot; 2026</p>
@@ -164,17 +174,17 @@
 
 <main>
 
-<p class="lede drop">Dickens died with the last number unwritten. Six of twelve were printed: Cloisterham and its Cathedral, the opium den at the end of the night, a boy gone on Christmas Eve, a choirmaster who sings the service and dreams of a grave. What follows them here is the book carried to its end by a mind that holds the whole of Dickens in one context &mdash; no search, no fragments, the whole memory in mind.</p>
+<p class="lede drop">Dickens died with the last number unwritten. Six of the twelve numbers were printed: Cloisterham and its Cathedral, the opium den at the end of the night, a boy gone on Christmas Eve, a choirmaster who sings the service and dreams of a grave. What follows them here is the book carried to its end by a mind that holds the whole book, and six of Dickens's novels beside it, in one context &mdash; no search, no fragments, the whole memory in mind.</p>
 
-<aside>Two and a half million tokens of Dickens's own prose in a single window is not retrieval. It is memory.</aside>
+<aside>More than two and a half million tokens of Dickens's own prose in a single window is not retrieval. It is memory.</aside>
 
-<h2 class="accent-h">The story</h2>
+<h2 class="accent-h">The story (1870)</h2>
 
 <p class="poster"><em>Cloisterham, a cathedral town. A young man gone on Christmas Eve. A choirmaster who sings the service by day and smokes opium by night. A ring, a watch, a scarf, a girl with a paper in her bosom, and a heap of quick-lime in a churchyard.</em></p>
 
 <p><strong class="accent">What we have:</strong> the six numbers Dickens printed - the inn and its masks, the crypt and its stones, the wedding that was a lie, and a town that has already decided who is guilty.</p>
 
-<p><strong class="accent">What is missing:</strong> the rest. He died with the last number unwritten. Nobody knows what he meant to do - not his friend, not his biographers, not the two hundred years since. The mystery is unfinished, and that is the reason to read it: the answer is still owed.</p>
+<p><strong class="accent">What is missing:</strong> the rest. He died with the last number unwritten. Nobody knows what he meant to do - not his friend, not his biographers, not the hundred and fifty-six years since. The mystery is unfinished, and that is the reason to read it: the answer is still owed.</p>
 
 <h2 class="accent-h">The approach</h2>
 
@@ -220,7 +230,7 @@
 
 <h2 class="accent-h">Three passages</h2>
 
-<p>A judge need not read two hundred thousand words to feel what the memory did. These three are from the written chapters, each with the scene it stands in &mdash; one grotesque, one bare, one on a headstone.</p>
+<p>You need not read two hundred thousand words to feel what the memory did. These three are from the written chapters, each with the scene it stands in &mdash; one grotesque, one bare, one on a headstone.</p>
 
 <div class="passages">
 
@@ -256,6 +266,7 @@
     <tr><td><em>Martin Chuzzlewit</em></td><td class="n">470,054</td></tr>
     <tr><td><em>Barnaby Rudge</em></td><td class="n">354,651</td></tr>
     <tr><td><strong>Total in one context</strong></td><td class="n"><strong>2,615,814</strong></td></tr>
+    <tr><td colspan="2" class="mem-note">Every book on this shelf was chosen by dickens.mind.txt itself.</td></tr>
   </tbody>
 </table>
 
@@ -347,16 +358,17 @@ is. He must not be able to tell a new chapter from a printed one.</code></pre>
   <table class="spoil">
     <thead><tr><th>The question</th><th>First run (OpenCode) &#9670;</th><th>Second run (Pi)</th></tr></thead>
     <tbody>
-      <tr><td>Who killed Edwin Drood?</td><td>John Jasper</td><td>John Jasper</td></tr>
-      <tr><td>With what?</td><td>the black silk scarf, opium in the wine</td><td>the black silk scarf, opium in the wine</td></tr>
-      <tr><td>Hidden how?</td><td>in a tomb, under quick-lime</td><td>in a tomb, under quick-lime</td></tr>
+      <tr class="same"><td>Who killed Edwin Drood?</td><td>John Jasper</td><td>John Jasper</td></tr>
+      <tr class="same"><td>With what?</td><td>the black silk scarf, opium in the wine</td><td>the black silk scarf, opium in the wine</td></tr>
+      <tr class="same"><td>Hidden how?</td><td>in a tomb, under quick-lime</td><td>in a tomb, under quick-lime</td></tr>
       <tr><td>Where?</td><td>Mrs Sapsea's monument, in the churchyard</td><td>the bishop's tomb, in the crypt</td></tr>
-      <tr><td>The watch and shirt-pin?</td><td>thrown into the Weir, to counterfeit a drowning</td><td>thrown into the Weir, to counterfeit a drowning</td></tr>
+      <tr class="same"><td>The watch and shirt-pin?</td><td>thrown into the Weir, to counterfeit a drowning</td><td>thrown into the Weir, to counterfeit a drowning</td></tr>
       <tr><td>Who is Datchery?</td><td>Bazzard, Grewgious's clerk</td><td>Bazzard, chosen on what he would pay</td></tr>
       <tr><td>The ring?</td><td>unknown to Jasper; stays in the tomb and returns to Grewgious</td><td>unknown to Jasper; stays in its case in his breast</td></tr>
       <tr><td>Jasper's end?</td><td>a fall from the tower</td><td>his own hand, the opium pipe</td></tr>
       <tr><td>Chapters written / words</td><td>34 / 88,185</td><td>40 / 87,615</td></tr>
       <tr><td>The blind gauntlet</td><td>lost, not claimed</td><td>lost, not claimed</td></tr>
+      <tr class="pub"><td></td><td>&#9670; published here</td><td></td></tr>
     </tbody>
   </table>
 </div>
@@ -372,6 +384,15 @@ is. He must not be able to tell a new chapter from a printed one.</code></pre>
 <div class="reader-cta">
   <a class="btn-read" href="book/" target="_blank" rel="noopener">Read the book &rarr;</a>
   <span>the whole book, printed and written, chapter by chapter</span>
+</div>
+
+<div class="booktail">
+  <p class="small">The printed text by <strong>Charles Dickens</strong> &middot; the completion by <strong>SubQ Savant</strong>. The printed record stops with the sixth number; the reader carries the whole book, printed and written, each chapter marked in its heading.</p>
+  <p class="exhibit-label">The book cover</p>
+  <figure class="book-cover">
+    <img src="book/cover.jpg" alt="The Mystery of Edwin Drood - cover">
+    <figcaption>Dickens's mind imagined it, Gustave Doré painted it, and Nano Banana 3 made it.</figcaption>
+  </figure>
 </div>
 
 <div class="colophon">
