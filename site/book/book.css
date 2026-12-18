@@ -1,0 +1,21 @@
+
+@font-face { font-family: "et-book"; src: url("../et-book-roman.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "et-book"; src: url("../et-book-italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+:root { --paper:#fffff8; --ink:#111; --faded:#5a5650; --rule:#dcd7c8; --soft:#f3efe2; --accent:#7a2e2e; --link:#2e4a7a; }
+@media (prefers-color-scheme: dark) { :root { --paper:#14140f; --ink:#e8e4d8; --faded:#a09a8b; --rule:#3a382f; --soft:#1d1d16; --accent:#c98a6a; --link:#9db4e8; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.25rem/1.62 "et-book",Palatino,Georgia,serif; }
+main { max-width: 40rem; margin: 0 auto; padding: 3rem 5vw 6rem; }
+a { color: var(--link); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--link) 35%, transparent); }
+h1 { font-weight:400; font-size:2.2rem; line-height:1.15; margin:.2rem 0 1.4rem; }
+.kicker { font-family: ui-monospace, Menlo, monospace; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin:0 0 .5rem; }
+.by, .note { color: var(--faded); font-style: italic; font-size: .95rem; }
+nav.top, nav.bottom { display:flex; justify-content:space-between; gap:1rem; align-items:baseline; font-family:ui-monospace,Menlo,monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--faded); }
+nav.top { border-bottom:1px solid var(--rule); padding-bottom:.8rem; margin-bottom:2rem; }
+nav.bottom { border-top:1px solid var(--rule); padding-top:1rem; margin-top:3rem; flex-wrap:wrap; }
+.ch-n { font-family:ui-monospace,Menlo,monospace; font-size:.7rem; letter-spacing:.18em; color:var(--accent); display:block; margin-bottom:.6rem; }
+article.chapter p { margin:0 0 1.1rem; }
+article.chapter p:first-of-type::first-letter { font-size:3.4rem; line-height:.85; float:left; padding:.12em .12em 0 0; color:var(--accent); }
+.toc ol { list-style:none; padding:0; }
+.toc li { margin:.35rem 0; }
+.toc-n { font-family:ui-monospace,Menlo,monospace; font-size:.7rem; color:var(--accent); margin-right:.6rem; display:inline-block; min-width:3.2rem; }
