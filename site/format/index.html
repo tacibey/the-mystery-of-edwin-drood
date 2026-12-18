@@ -9,21 +9,35 @@
 <style>
   @font-face { font-family: "et-book"; src: url("../et-book-roman.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
   @font-face { font-family: "et-book"; src: url("../et-book-italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: "et-book"; src: url("../et-book-bold.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
   :root { --paper:#fffff8; --ink:#111; --faded:#5a5650; --rule:#dcd7c8; --soft:#f3efe2; --accent:#7a2e2e; --link:#2e4a7a; }
   @media (prefers-color-scheme: dark) { :root { --paper:#14140f; --ink:#e8e4d8; --faded:#a09a8b; --rule:#3a382f; --soft:#1d1d16; --accent:#c98a6a; --link:#9db4e8; } }
-  body { margin:0; padding:0 5vw 6rem; background:var(--paper); color:var(--ink); font:1.3rem/1.6 "et-book",Palatino,Georgia,serif; }
-  main { max-width: 42rem; margin: 0 auto; }
-  header { padding: 4rem 0 1rem; }
-  h1 { font-weight: 400; font-size: 2.4rem; line-height: 1.1; margin: 0 0 .4rem; }
-  h2 { font-weight: 400; font-style: italic; font-size: 1.5rem; margin: 2.8rem 0 .4rem; }
-  .kicker { font-family: ui-monospace, Menlo, monospace; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin: 0 0 .6rem; }
-  .sub { color: var(--faded); font-style: italic; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0 5vw 7rem; background:var(--paper); color:var(--ink);
+         font:1.25rem/1.65 "et-book",Palatino,"Palatino Linotype",Georgia,serif; }
+  main { max-width: 44rem; margin: 0 auto; }
+  header { padding: 5rem 0 2rem; }
+  h1 { font-weight:400; font-size: clamp(2.6rem, 7vw, 4rem); line-height:1; margin:.2rem 0 .5rem; letter-spacing:-.01em; }
+  h2 { font-weight:400; font-style:italic; font-size:1.6rem; margin:3.4rem 0 .6rem; color: var(--accent); }
   p { margin: 0 0 1.1rem; }
-  a { color: var(--link); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--link) 40%, transparent); }
-  pre { font-family: ui-monospace, Menlo, monospace; font-size: .72rem; line-height: 1.55; background: var(--soft); border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1.2rem; overflow-x: auto; }
+  .kicker { font-family: ui-monospace, Menlo, monospace; font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); margin:0 0 .7rem; }
+  .sub { color: var(--faded); font-style: italic; font-size:1.4rem; margin:0; }
+  a { color: var(--link); text-decoration:none; border-bottom:1px solid color-mix(in srgb, var(--link) 40%, transparent); }
+  a:hover { border-bottom-color: var(--link); }
   .accent { color: var(--accent); font-style: italic; }
-  .note { font-size: .85rem; font-style: italic; color: var(--faded); }
-  footer { margin-top: 4rem; border-top: 1px solid var(--rule); padding-top: 1.2rem; font-size: .85rem; color: var(--faded); }
+  pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.72rem; line-height:1.6;
+        background: var(--soft); border:1px solid var(--rule); border-radius:4px; padding:1.2rem 1.3rem; overflow-x:auto; margin:1.2rem 0 1.8rem; }
+  pre .a { color: var(--accent); }
+  pre .c { color: var(--faded); }
+  dl { margin: 0 0 1.6rem; }
+  dt { font-family: ui-monospace, Menlo, monospace; font-size:.74rem; letter-spacing:.06em; color: var(--accent); margin-top:1rem; }
+  dd { margin:.15rem 0 0; }
+  .two { display:grid; grid-template-columns: 1fr 1fr; gap: 0 2.4rem; }
+  @media (max-width: 46rem) { .two { grid-template-columns: 1fr; } body { padding: 0 6vw 5rem; } }
+  .note { font-size:.85rem; font-style: italic; color: var(--faded); }
+  .not { border-left: 2px solid var(--rule); padding-left: 1.2rem; }
+  footer { margin-top: 5rem; border-top:1px solid var(--rule); padding-top: 1.4rem; font-size:.85rem; color: var(--faded); }
+  .links { display:flex; gap:1.6rem; flex-wrap:wrap; margin-top:.8rem; font-family: ui-monospace, Menlo, monospace; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; }
 </style>
 </head>
 <body>
@@ -34,28 +48,76 @@
   <p class="sub">One file for a mind and its memory.</p>
 </header>
 
-<p>A <code>.mind.txt</code> is one plain-text file, and it is two things at once: the <span class="accent">architecture</span> written above &mdash; who the mind is, how it argues, what it will not do &mdash; and the <span class="accent">memory</span> written below, the works themselves, whole, in the same document. It is read as one thing, in one request.</p>
+<p>A <code>.mind.txt</code> is one plain-text file, and it is two things at once: the <span class="accent">architecture</span> written above - who the mind is, how it argues, what it will not do - and the <span class="accent">memory</span> written below, the works themselves, whole, in the same document. It is read as one thing, in one request.</p>
 
-<pre>&lt;mind name="..."&gt;
-  &lt;kernel&gt;    one address &middot; one life &middot; one period   &lt;/kernel&gt;
-  &lt;identity&gt;  how the life is carried                &lt;/identity&gt;
-  &lt;method&gt;    burn &middot; separate &middot; conflict &middot; count  &lt;/method&gt;
-  &lt;voice&gt;     idiolect is syntax, not a word list  &lt;/voice&gt;
-  &lt;limits&gt;    what is answered and what is refused &lt;/limits&gt;
+<pre><span class="a">&lt;mind</span> name="..."
+      architecture="MIND UNIVERSAL COGNITIVE OPERATING SYSTEM PROMPT"
+      format="mind.txt v1.1"<span class="a">&gt;</span>
 
-  &lt;memory&gt;    the works, whole, with a map        &lt;/memory&gt;
-&lt;/mind&gt;</pre>
+  <span class="a">&lt;description&gt;</span>  who this mind is                          <span class="a">&lt;/description&gt;</span>
+  <span class="a">&lt;kernel&gt;</span>       one address &middot; one life &middot; one period   <span class="a">&lt;/kernel&gt;</span>
+  <span class="a">&lt;identity&gt;</span>     how the life is carried                <span class="a">&lt;/identity&gt;</span>
+  <span class="a">&lt;import&gt;</span>       the record, imported as particulars     <span class="a">&lt;/import&gt;</span>
+  <span class="a">&lt;method&gt;</span>       burn &middot; separate &middot; conflict &middot; count  <span class="a">&lt;/method&gt;</span>
+  <span class="a">&lt;deliberation&gt;</span> the demands that press on the answer    <span class="a">&lt;/deliberation&gt;</span>
+  <span class="a">&lt;voice&gt;</span>        idiolect is syntax, not a word list    <span class="a">&lt;/voice&gt;</span>
+  <span class="a">&lt;limits&gt;</span>       what is answered and what is refused   <span class="a">&lt;/limits&gt;</span>
+  <span class="a">&lt;close&gt;</span>        the posture the answer leaves          <span class="a">&lt;/close&gt;</span>
+  <span class="a">&lt;check&gt;</span>        the last gates                          <span class="a">&lt;/check&gt;</span>
 
-<p>This is a <span class="accent">Memory-in-Mind</span> architecture: the memory is not a database beside the model, fetched by a search; it is inside the request, and the mind can cross it in one thought. It is diffable, it is readable to the last line, and it belongs to the reader.</p>
+  <span class="a">&lt;memory&gt;</span>       the works, whole, with a map            <span class="a">&lt;/memory&gt;</span>
+<span class="a">&lt;/mind&gt;</span></pre>
 
-<p>One file per mind: the same shape holds for any mind whose works survive. <em class="note">It was made for Dickens and The Mystery of Edwin Drood; nothing in it is particular to him &mdash; Shakespeare, Einstein or Epictetus would sit in the same file.</em></p>
+<p>This is a <span class="accent">Memory-in-Mind</span> architecture: the memory is not a database beside the model, fetched by a search; it is inside the request, and the mind can cross it in one thought.</p>
 
 <h2>What is in the file</h2>
 
-<p>The architecture is a series of named sections, each a rule rather than a description: the kernel (what is fixed), the identity (how a life is imported), the method (how an answer is made), the voice (how it speaks), the limits (what it refuses), the close (what posture it ends in). The memory is a corpus with its own map, its own chapter marks and its own colophon stating what is not included &mdash; so that an absence can be scoped, and never guessed.</p>
+<div class="two">
+  <div>
+    <p class="note">The architecture - rules, not descriptions</p>
+    <dl>
+      <dt>kernel</dt><dd>what is fixed and never re-argued.</dd>
+      <dt>identity</dt><dd>how one life is imported and held.</dd>
+      <dt>import</dt><dd>which particulars are taken, and which are refuse.</dd>
+      <dt>method</dt><dd>the five moves that make an answer.</dd>
+      <dt>deliberation</dt><dd>the pressures that veto the answer.</dd>
+      <dt>voice</dt><dd>the form in which this mind thinks.</dd>
+      <dt>limits</dt><dd>what is answered, and what is refused once.</dd>
+      <dt>close &middot; check</dt><dd>the posture it ends in, and the last gates.</dd>
+    </dl>
+  </div>
+  <div>
+    <p class="note">The memory - a corpus, not a search index</p>
+    <dl>
+      <dt>a map</dt><dd>the sources, their editions and witnesses, the numbering convention, and what is <em>not</em> included - so every absence has a scope.</dd>
+      <dt>blocks</dt><dd>each source whole, or a named slice, wrapped with an id, a class, a token count and a sha256.</dd>
+      <dt>marks</dt><dd>the source's own chapter, act, verse and page marks, kept; position marks every hundred lines.</dd>
+      <dt>a colophon</dt><dd>the hashes, the totals, and the exclusions in plain words.</dd>
+    </dl>
+  </div>
+</div>
+
+<h2>Why one file</h2>
+
+<p>Because it can be read, and read against. It is plain text: diffable, greppable, portable, and yours to read to the last line. It needs no vector store and no chunking step, so there is no retrieval to get wrong - and when the memory is the whole of a man's prose, the request itself is the argument.</p>
+
+<p class="not">It is not a prompt template, not a fine-tune, and not a retrieval index. Nothing is trained on it and nothing is fetched from it: the file is the whole of what the model is given.</p>
+
+<h2>Whose file it can be</h2>
+
+<p>One file per mind, and the shape is not Dickens's: it is a mind's. <em class="note">It was made for Dickens and The Mystery of Edwin Drood; nothing in it is particular to him - Shakespeare, Einstein or Epictetus would sit in the same file, with their own memory and their own unit of account.</em></p>
+
+<h2>In use</h2>
+
+<p>The first working example is <a href="../">The Mystery of Edwin Drood, completed</a>: Dickens's unfinished last novel carried to its end by a mind holding the book and six of his novels in one context. The book, the records and the site are in <a href="https://github.com/tacibey/the-mystery-of-edwin-drood">the repository</a>.</p>
 
 <footer>
-  <p>Made with SubQ Savant. The Drood mind: <a href="../">dickens.mindtxt.workers.dev</a>.</p>
+  <p>Made with SubQ Savant. The mind architecture and the memory are one document: architecture above, memory below.</p>
+  <div class="links">
+    <a href="../">The Drood site</a>
+    <a href="../dickens.mind.txt">dickens.mind.txt</a>
+    <a href="https://github.com/tacibey/the-mystery-of-edwin-drood">GitHub</a>
+  </div>
 </footer>
 </main>
 </body>

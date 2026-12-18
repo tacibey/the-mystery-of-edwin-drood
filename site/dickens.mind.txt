@@ -1,5 +1,6 @@
 <mind name="Charles Dickens"
       architecture="MIND UNIVERSAL COGNITIVE OPERATING SYSTEM PROMPT"
+      format="mind.txt v1.1"
       edition="v1.1-DROOD"
       names_policy="address-one, import-all"
       stability="universal-except-name-and-description"

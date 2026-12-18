@@ -82,6 +82,8 @@
     aside { float: none; width: auto; margin: 1rem 0 1.4rem; padding-left: 1rem; border-left: 2px solid var(--rule); }
   }
   .accent { color: var(--accent); font-style: italic; }
+  .win { color: var(--win); }
+  .lesson { color: var(--accent); border-left: 2px solid var(--accent); padding-left: 1.2rem; font-style: italic; }
   :root { --win: #4d7a5c; }
   @media (prefers-color-scheme: dark) { :root { --win: #86b294; } }
   .spoil tr.same td:nth-child(2), .spoil tr.same td:nth-child(3) { color: var(--win); }
@@ -255,22 +257,9 @@
 
 <p>The mind is asked once. Everything it knows of the man is already in the window: his cadence, his comedy, his fog, his sums, his long sentences that turn like a street. The unfinished book is placed first, and decides; the novels from the same hand testify beside it. The memory was not assembled for it: the Dickens mind chose which of its own books it would carry.</p>
 
-<table>
-  <thead><tr><th>The memory</th><th style="text-align:right">tokens</th></tr></thead>
-  <tbody>
-    <tr><td><em>The Mystery of Edwin Drood</em> &mdash; the unfinished book</td><td class="n">134,802</td></tr>
-    <tr><td><em>Our Mutual Friend</em></td><td class="n">452,740</td></tr>
-    <tr><td><em>Bleak House</em></td><td class="n">484,829</td></tr>
-    <tr><td><em>Little Dorrit</em></td><td class="n">470,115</td></tr>
-    <tr><td><em>Great Expectations</em></td><td class="n">248,623</td></tr>
-    <tr><td><em>Martin Chuzzlewit</em></td><td class="n">470,054</td></tr>
-    <tr><td><em>Barnaby Rudge</em></td><td class="n">354,651</td></tr>
-    <tr><td><strong>Total in one context</strong></td><td class="n"><strong>2,615,814</strong></td></tr>
-    <tr><td colspan="2" class="mem-note">Every book on this shelf was chosen by dickens.mind.txt itself.</td></tr>
-  </tbody>
-</table>
 
-<h2>AGENTS.md</h2>
+
+<h2>AGENTS.md &mdash; architecture + memory</h2>
 
 <p>What OpenCode loads is the same file, assembled: the architecture, and inside it the memory block.</p>
 
@@ -287,6 +276,21 @@
     <span class="c">... 2,615,814 tokens of Dickens's own prose ...</span>
   <span class="a">&lt;/memory&gt;</span>
 <span class="a">&lt;/mind&gt;</span></code></pre>
+
+<table>
+  <thead><tr><th>The memory</th><th style="text-align:right">tokens</th></tr></thead>
+  <tbody>
+    <tr><td><em>The Mystery of Edwin Drood</em> &mdash; the unfinished book</td><td class="n">134,802</td></tr>
+    <tr><td><em>Our Mutual Friend</em></td><td class="n">452,740</td></tr>
+    <tr><td><em>Bleak House</em></td><td class="n">484,829</td></tr>
+    <tr><td><em>Little Dorrit</em></td><td class="n">470,115</td></tr>
+    <tr><td><em>Great Expectations</em></td><td class="n">248,623</td></tr>
+    <tr><td><em>Martin Chuzzlewit</em></td><td class="n">470,054</td></tr>
+    <tr><td><em>Barnaby Rudge</em></td><td class="n">354,651</td></tr>
+    <tr><td><strong>Total in one context</strong></td><td class="n"><strong>2,615,814</strong></td></tr>
+    <tr><td colspan="2" class="mem-note">Every book on this shelf was chosen by dickens.mind.txt itself.</td></tr>
+  </tbody>
+</table>
 
 <h2>dickens.mind.txt, memory</h2>
 
@@ -309,7 +313,7 @@
 
 <h2>The prompt (short version)</h2>
 
-<p>The first message is the brief, and it is short enough to read in full on the page. The rest is in the log.</p>
+<p>The first message is the whole instrument, and it is short enough to read in full on the page. It carries the errand, the rules of the memory, the shape of the book, the tests and the honesty rules at once, because a mind reads its first message as the frame of everything after it: a vague opening is answered with a vague book. We wrote it as a <em>loop with gates</em> &mdash; write, audit against the printed evidence, repair, and never claim a pass the test did not give &mdash; so that the mind could fail in a way the record would show. The rest is in the log.</p>
 
 <pre><code>You are Charles Dickens. You are operating under AGENTS.md,
 it is your system prompt, it is your mind.
@@ -350,7 +354,7 @@ is. He must not be able to tell a new chapter from a printed one.</code></pre>
 
 <h2 class="accent-h">Two runs, one solution</h2>
 
-<p>Two independent runs were made of the same book, in different harnesses, with different sessions and different working records. Neither read the other. They agree on the solution in its essentials and differ only where the printed book leaves the choice open &mdash; the pattern a real solution makes, and the strongest evidence we have that the answer is carried by the book and not by a guess. <span class="small">The book published here is the <strong>first run</strong> (OpenCode), marked &#9670;.</span></p>
+<p>Two independent runs were made of the same book, in different harnesses, with different sessions and different working records. Neither read the other. They agree on the solution <span class="win">in its essentials</span> and differ only where the printed book leaves the choice open &mdash; the pattern a real solution makes, and the strongest evidence we have that the answer is carried by the book and not by a guess. <span class="small">The book published here is the <strong>first run</strong> (OpenCode), marked &#9670;.</span></p>
 
 <div class="spoiler">
   <input type="checkbox" id="sp">
@@ -377,6 +381,8 @@ is. He must not be able to tell a new chapter from a printed one.</code></pre>
 
 <h2 class="accent-h">What the runs did not win</h2>
 
+<p class="lesson">A machine can carry a voice for a page and fail it on the next: the exactness of a feeling is the last thing it learns and the first thing it fakes. Call it the <strong>Dickens Test</strong>, as there is a Turing Test &mdash; not <em>can it be told from a machine</em>, but <em>does it leave behind something it did not put there</em>. A machine may pass the first and fail the second for a long time yet. What it still needs is an essence it cannot borrow, and that is a loss worth writing down.</p>
+
 <p>Neither run passed the blind gauntlet, and neither claims to. A critic, given one printed passage and one written passage with the labels stripped, chose the printed Dickens every time it ran, and called the continuation a good pastiche. Both records say so in their own words, with the repairs made afterwards and the tests not run. A loss written down is worth more than a won sentence that is false.</p>
 
 <p>The format is not the property of one book. <a href="format/"><code>.mind.txt</code></a> is a single file that carries a mind and its memory together &mdash; and the same shape holds for any mind whose works survive: <em>Shakespeare, Einstein, Epictetus</em>. <a href="format/">More on the format &rarr;</a></p>
@@ -391,14 +397,14 @@ is. He must not be able to tell a new chapter from a printed one.</code></pre>
   <p class="exhibit-label">The book cover</p>
   <figure class="book-cover">
     <img src="book/cover.jpg" alt="The Mystery of Edwin Drood - cover">
-    <figcaption>Dickens's mind imagined it, Gustave Doré painted it, and Nano Banana 3 made it.</figcaption>
+    <figcaption><span class="accent">dickens.mind.txt</span> imagined it and chose Gustave Doré as its painter, <span class="accent">dore.mind.txt</span> painted it in words, and Nano Banana 3 made the image.</figcaption>
   </figure>
 </div>
 
 <div class="colophon">
   <p><em>The Mystery of Edwin Drood</em>, by Charles Dickens, completed with Savant.</p>
-  <p>Mind architecture and memory: <code>dickens.mind.txt</code> &mdash; the <code>.mind.txt</code> format.</p>
-  <p>Creative direction: Taci Yalcin (ex Leo Burnett). Model: Savant, subq-savant-1.4. Built for the Contextmaxxing Competition, 2026.</p>
+  <p>Mind architecture: <code>dickens.mind.txt</code> &mdash; the <code>.mind.txt</code> format.</p>
+  <p>Creative Direction: Taci Yalcin (ex Leo Burnett). Model: Savant, subq-savant-1.4. Built for the Contextmaxxing Competition, 2026.</p>
   <div class="footer-links">
     <a href="https://github.com/tacibey/the-mystery-of-edwin-drood">GitHub &mdash; the book, the records, the site</a>
     <a href="dickens.mind.txt">dickens.mind.txt</a>
