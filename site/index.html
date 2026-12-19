@@ -164,12 +164,13 @@
   .btn-read:hover { background: var(--accent); color: var(--paper); }
   .reader-cta span { font-size: .9rem; font-style: italic; color: var(--faded); }
 
-  .clue-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 1.2rem; align-items: start; margin: 1.2rem 0 1rem; }
-  @media (max-width: 62rem) { .clue-wrap { grid-template-columns: 1fr; } }
+  .clue-wrap { display: block; margin: 1.2rem 0 1rem; }
   .clue-graph { width: 100%; background: var(--soft); border: 1px solid var(--rule); border-radius: 4px; overflow-x: auto; }
   .clue-graph svg { width: 100%; height: auto; display: block; min-width: 560px; }
-  .clue-panel { font-size: .82rem; line-height: 1.45; color: var(--faded); border-left: 2px solid var(--rule);
-    padding-left: .9rem; max-height: 34rem; overflow: auto; }
+  .clue-panel { font-size: .85rem; line-height: 1.5; color: var(--faded); border-left: 2px solid var(--rule);
+    padding-left: 1rem; margin-top: 1rem; max-height: none; overflow: visible; }
+  .clue-panel ul { columns: 2; column-gap: 2.2rem; }
+  @media (max-width: 46rem) { .clue-panel ul { columns: 1; } }
   .clue-panel h4 { margin: 0 0 .2rem; color: var(--ink); font-weight: 400; font-size: 1rem; }
   .clue-panel ul { margin: .5rem 0 0; padding-left: 1rem; }
   .clue-panel li { margin: .25rem 0; }
